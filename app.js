@@ -276,7 +276,7 @@ function fillSelects(){
 
 function waLinks(){
   var hello = wa(LANG==="sw" ? "Habari Pure Angel Finds! Nimeona duka lenu mtandaoni." : "Hi Pure Angel Finds! I saw your shop online.");
-  $("#topWa").href = hello; $("#fWa").href = hello;
+  $("#topWa").href = hello; $("#fWa").href = hello; $("#heroWa").href = hello;
   $("#xmasWa").href = wa(LANG==="sw" ? "Habari Pure Angel Finds! Natafuta nguo za Krismasi. Mtoto wangu ana miaka ..." : "Hi Pure Angel Finds! I am looking for Christmas pieces. My child is ... years old.");
 }
 function wire(){

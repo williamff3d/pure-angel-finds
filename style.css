@@ -327,3 +327,11 @@ footer{background:var(--green2)}
 .hd .lang button{font:700 15px/1 'DM Sans',system-ui,sans-serif;color:#fff;background:transparent;border:0;border-radius:99px;padding:10px 16px;cursor:pointer;letter-spacing:.2px}
 .hd .lang button.on{background:#fff;color:var(--red2,#b3122c);box-shadow:0 1px 4px rgba(0,0,0,.3)}
 @media(max-width:560px){.hd .lang button{font-size:13px;padding:9px 11px}}
+/* Hero contact: phone + socials */
+.hcon{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.hph{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);color:#1b1220;font:700 clamp(17px,2.4vw,22px)/1 'DM Sans',system-ui,sans-serif;letter-spacing:.3px;padding:10px 20px 10px 12px;border-radius:99px;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.28)}
+.hph .hi{width:30px;height:30px;display:block;flex:none}.hph .hi svg{width:100%;height:100%;display:block}
+.hsoc{display:flex;gap:10px}
+.hsoc a{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:transform .2s}
+.hsoc a:hover{transform:translateY(-2px) scale(1.05)}
+.hsoc svg{width:28px;height:28px;display:block}
