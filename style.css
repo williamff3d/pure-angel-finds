@@ -483,3 +483,10 @@ html{scroll-padding-top:120px}
 .pol.p1{left:34.5%;top:0;transform:rotate(2deg)}
 .pol.p2{right:0;top:12px;transform:rotate(-2deg)}
 @media(max-width:899px){.pphotos.on{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pol{position:relative;width:auto;left:auto!important;right:auto!important;top:auto!important}}
+
+/* v4 : photos plus grandes */
+.pphotos.on{height:400px}
+.pol{width:33%;padding:6px}
+.pol.p1{left:33.5%}
+@media(max-width:899px){.pphotos.on{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;height:auto}.pol.p2{grid-column:1/-1;width:64%;justify-self:center}}
+@media(max-width:899px){.pphotos.on .pol{width:auto}.pphotos.on .pol.p2{width:64%}}
