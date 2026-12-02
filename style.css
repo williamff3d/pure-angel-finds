@@ -310,3 +310,14 @@ footer{background:var(--green2)}
 .panel .thumbs button{width:52px;height:52px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:var(--sand);cursor:pointer}
 .panel .thumbs button.on{border-color:var(--red,#b3122c)}
 .panel .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Christmas trees beside selector */
+.pickwrap{position:relative}
+.xtree{position:absolute;top:34px;width:clamp(70px,9vw,118px);height:auto;pointer-events:none;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.xtree.xl{left:clamp(0px,6vw,90px)}.xtree.xr{right:clamp(0px,6vw,90px);animation-delay:-2.5s}
+.xtree .l{animation:tw 1.6s ease-in-out infinite}.xtree .l2{animation-delay:.4s}.xtree .l3{animation-delay:.8s}.xtree .l4{animation-delay:1.1s}.xtree .l5{animation-delay:.6s}
+.xtree .star{animation:tw 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@media(max-width:700px){.xtree{width:52px;top:6px;opacity:.9}.xtree.xl{left:4px}.xtree.xr{right:4px}}
+@media(prefers-reduced-motion:reduce){.xtree,.xtree .l,.xtree .star{animation:none}}
