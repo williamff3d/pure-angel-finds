@@ -74,7 +74,8 @@ section{padding:clamp(38px,7vw,68px) 0;scroll-margin-top:78px}
 .sect-h .more{margin-left:auto;font-size:14px;font-weight:600;color:var(--violet);border-bottom:1.5px solid var(--violet);padding-bottom:1px}
 
 /* ---------- who are we dressing ---------- */
-#pick{padding-bottom:clamp(8px,2vw,18px)}
+#pick{padding-bottom:clamp(6px,1.5vw,12px)}
+#shop{padding-top:clamp(8px,1.5vw,16px)}
 .pickwrap{text-align:center}
 .gsel{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
 .gsel button{font-size:clamp(15px,3.4vw,18px);font-weight:700;padding:13px 34px;border-radius:99px;
