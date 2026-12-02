@@ -17,8 +17,8 @@ var no3 = function(n){ return "#" + String(n==null?0:n).padStart(3,"0"); };
 var money = function(n){ return Number(n||0).toLocaleString("en-US"); };
 
 /* ---------- language (EN / SW) ---------- */
-var LANG = "en";
-try{ LANG = localStorage.getItem("paf_lang") || ((navigator.language||"").toLowerCase().indexOf("sw")===0 ? "sw" : "en"); }catch(e){}
+var LANG = "sw";
+try{ LANG = localStorage.getItem("paf_lang") || "sw"; }catch(e){}
 var SW = {
 "🎄 Christmas is coming — <b>new pieces every week</b> · Delivery in Dar es Salaam":"🎄 Krismasi inakaribia — <b>nguo mpya kila wiki</b> · Tunafikisha Dar es Salaam",
 "Shop all":"Nguo zote","Christmas":"Krismasi","Videos":"Video","Join us":"Jiunge nasi",
@@ -316,7 +316,7 @@ function wire(){
     var d = e.target.closest("[data-delkid]"); if (!d) return;
     d.closest("[data-kid]").remove(); renumber();
   });
-  $("#langBtn").addEventListener("click", function(){ LANG = LANG === "en" ? "sw" : "en"; try{ localStorage.setItem("paf_lang", LANG); }catch(e){} switchLang(); });
+  $("#langBtn").addEventListener("click", function(e){ var t = e.target.closest("[data-l]"); if (!t || t.dataset.l === LANG) return; LANG = t.dataset.l; try{ localStorage.setItem("paf_lang", LANG); }catch(e){} switchLang(); });
   waLinks();
 }
 
