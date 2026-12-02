@@ -69,19 +69,19 @@ section{padding:clamp(38px,7vw,68px) 0;scroll-margin-top:78px}
 .sect-h{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .sect-h .more{margin-left:auto;font-size:14px;font-weight:600;color:var(--violet);border-bottom:1.5px solid var(--violet);padding-bottom:1px}
 
-/* ---------- age tiles ---------- */
-.ages{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,20px);margin-top:26px}
-@media(max-width:560px){.ages{grid-template-columns:1fr 1fr}.ages a:first-child{grid-column:1/-1}}
-.ages a{position:relative;border-radius:4px;overflow:hidden;background:var(--sand);display:block}
-.ages .im{display:block;aspect-ratio:3/4;overflow:hidden}
-@media(max-width:560px){.ages a:first-child .im{aspect-ratio:16/9}}
-.ages img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.ages a:hover img{transform:scale(1.045)}
-.ages .lab{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 15px;color:#fff;
-  background:linear-gradient(transparent,rgba(30,10,35,.78))}
-.ages .lab{display:block}
-.ages .lab b{display:block;font-size:clamp(16px,3.4vw,21px);font-weight:700;letter-spacing:-.4px}
-.ages .lab span{display:block;font-size:12.5px;opacity:.86}
+/* ---------- who are we dressing ---------- */
+#pick{padding-bottom:clamp(8px,2vw,18px)}
+.pickwrap{text-align:center}
+.gsel{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.gsel button{font-size:clamp(15px,3.4vw,18px);font-weight:700;padding:13px 34px;border-radius:99px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);transition:.15s}
+.gsel button[data-pg="Girl"][aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+.gsel button[data-pg="Boy"][aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.asel{display:flex;gap:9px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.asel button{font-size:13.5px;font-weight:600;padding:9px 18px;border-radius:99px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);transition:.15s}
+.asel button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pcount{margin-top:14px;font-size:14px;color:var(--soft)}
 
 /* ---------- rail ---------- */
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;

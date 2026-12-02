@@ -3,9 +3,10 @@
 var PHONE = "255740131394";
 var SIZE_ORDER = ["0-3m","3-6m","6-12m","12-18m","18-24m","2-3y","3-4y","4-5y","5-6y","7-8y","9-10y","11-12y","13-14y"];
 var AGES = [
-  { key:"baby",  label:"Baby",        sub:"0 – 2 years",  sizes:["0-3m","3-6m","6-12m","12-18m","18-24m"] },
-  { key:"small", label:"Little ones", sub:"2 – 5 years",  sizes:["2-3y","3-4y","4-5y"] },
-  { key:"big",   label:"Big kids",    sub:"5 years and up", sizes:["5-6y","7-8y","9-10y","11-12y","13-14y"] }
+  { key:"b02", label:"0 – 2 y", sizes:["0-3m","3-6m","6-12m","12-18m","18-24m"] },
+  { key:"b25", label:"2 – 5 y", sizes:["2-3y","3-4y","4-5y"] },
+  { key:"b58", label:"5 – 8 y", sizes:["5-6y","7-8y"] },
+  { key:"b8p", label:"8 y +",   sizes:["9-10y","11-12y","13-14y"] }
 ];
 var ITEMS = [], basket = [], filt = { g:"", size:"", cat:"", q:"", age:"" };
 
@@ -57,13 +58,15 @@ function visible(){
   });
 }
 
-function paintAgeNote(){
+function paintPick(){
+  var gb = document.querySelectorAll("#gSel [data-pg]");
+  Array.prototype.forEach.call(gb, function(b){ b.setAttribute("aria-pressed", b.dataset.pg === filt.g ? "true" : "false"); });
+  var ab = document.querySelectorAll("#aSel [data-pa]");
+  Array.prototype.forEach.call(ab, function(b){ b.setAttribute("aria-pressed", b.dataset.pa === filt.age ? "true" : "false"); });
+  var n = visible().length;
+  var who = filt.g === "Girl" ? " for girls" : filt.g === "Boy" ? " for boys" : "";
   var def = AGES.filter(function(a){ return a.key === filt.age; })[0];
-  var el = $("#ageNote");
-  if (!def){ el.hidden = true; return; }
-  el.hidden = false;
-  el.innerHTML = def.label + " · " + def.sub + ' <button type="button" id="clrAge" aria-label="Clear">×</button>';
-  $("#clrAge").onclick = function(){ filt.age = ""; paintAgeNote(); render(); };
+  $("#pickCount").textContent = n + " piece" + (n===1?"":"s") + who + (def ? " · " + def.label : "");
 }
 function render(){
   var list = visible();
@@ -71,17 +74,6 @@ function render(){
   $("#grid").innerHTML = list.length
     ? list.map(cardHTML).join("")
     : '<div class="empty"><b>Nothing in this size yet</b>New pieces arrive every week — message us and we will look out for it.</div>';
-}
-
-function renderAges(){
-  var TILE = { baby:"tile-baby", small:"tile-little", big:"tile-big" };
-  $("#ageTiles").innerHTML = AGES.map(function(a){
-    var pool = ITEMS.filter(function(i){ return a.sizes.indexOf(i.size) > -1; });
-    return '<a href="#shop" data-age="' + a.key + '">'
-      + '<span class="im"><img loading="lazy" src="img/' + TILE[a.key] + '.webp" alt="' + esc(a.label) + '" width="660" height="880"></span>'
-      + '<span class="lab"><b>' + a.label + '</b><span>' + a.sub + ' · ' + pool.length + ' pieces</span></span>'
-      + '</a>';
-  }).join("");
 }
 
 function slides(){
@@ -205,26 +197,23 @@ function fillSelects(){
 }
 
 function wire(){
-  $("#segG").addEventListener("click", function(e){
-    var b = e.target.closest("[data-g]"); if (!b) return;
-    filt.g = b.dataset.g;
-    Array.prototype.forEach.call(this.querySelectorAll("[data-g]"), function(x){
-      x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    render();
+  $("#gSel").addEventListener("click", function(e){
+    var b = e.target.closest("[data-pg]"); if (!b) return;
+    filt.g = (filt.g === b.dataset.pg) ? "" : b.dataset.pg;
+    paintPick(); render();
   });
-  $("#fSize").addEventListener("change", function(){ filt.size = this.value; if (this.value) filt.age = ""; paintAgeNote(); render(); });
-  $("#fCat").addEventListener("change", function(){ filt.cat = this.value; render(); });
+  $("#aSel").addEventListener("click", function(e){
+    var b = e.target.closest("[data-pa]"); if (!b) return;
+    filt.age = b.dataset.pa;
+    filt.size = ""; $("#fSize").value = "";
+    paintPick(); render();
+    if (b.dataset.pa !== "" || filt.g) $("#shop").scrollIntoView({behavior:"smooth"});
+  });
+  $("#fSize").addEventListener("change", function(){ filt.size = this.value; if (this.value) filt.age = ""; paintPick(); render(); });
+  $("#fCat").addEventListener("change", function(){ filt.cat = this.value; paintPick(); render(); });
   $("#fQ").addEventListener("input", function(){
     var v = this.value; clearTimeout(window._q);
     window._q = setTimeout(function(){ filt.q = v; render(); }, 200);
-  });
-  $("#ageTiles").addEventListener("click", function(e){
-    var a = e.target.closest("[data-age]"); if (!a) return;
-    var def = AGES.filter(function(x){ return x.key === a.dataset.age; })[0];
-    if (!def) return;
-    filt.size = ""; filt.cat = ""; filt.q = ""; filt.age = def.key;
-    $("#fSize").value = ""; $("#fCat").value = ""; $("#fQ").value = "";
-    paintAgeNote(); render();
   });
   document.addEventListener("click", function(e){
     var c = e.target.closest(".it[data-id]"); if (c) openItem(c.dataset.id);
@@ -251,7 +240,7 @@ fetch("data.json?v=" + Date.now()).then(function(r){ return r.json(); }).then(fu
   ITEMS = d.items || [];
   basket = load();
   fillSelects(); wire(); addKid();
-  renderAges(); render(); paintBasket(); slides();
+  paintPick(); render(); paintBasket(); slides();
 }).catch(function(){
   $("#grid").innerHTML = '<div class="empty"><b>Could not load the shop</b>Please check your connection and reload the page.</div>';
   wire();

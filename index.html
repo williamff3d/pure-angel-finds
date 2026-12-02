@@ -67,11 +67,22 @@
   </ul>
 </div>
 
-<section id="ages">
-  <div class="wrap">
-    <div class="eyebrow">Find their size</div>
-    <h2 class="ttl">Shop by age</h2>
-    <div class="ages" id="ageTiles"></div>
+<section id="pick">
+  <div class="wrap pickwrap">
+    <div class="eyebrow">Find their size in two taps</div>
+    <h2 class="ttl">Who are we dressing?</h2>
+    <div class="gsel" id="gSel">
+      <button data-pg="Girl" aria-pressed="false">👧 Girls</button>
+      <button data-pg="Boy" aria-pressed="false">👦 Boys</button>
+    </div>
+    <div class="asel" id="aSel">
+      <button data-pa="" aria-pressed="true">All ages</button>
+      <button data-pa="b02" aria-pressed="false">0 – 2 y</button>
+      <button data-pa="b25" aria-pressed="false">2 – 5 y</button>
+      <button data-pa="b58" aria-pressed="false">5 – 8 y</button>
+      <button data-pa="b8p" aria-pressed="false">8 y +</button>
+    </div>
+    <div class="pcount" id="pickCount"></div>
   </div>
 </section>
 
@@ -80,15 +91,9 @@
     <div class="eyebrow">Everything in store</div>
     <h2 class="ttl">The collection</h2>
     <div class="fbar">
-      <div class="seg" id="segG">
-        <button data-g="" aria-pressed="true">All</button>
-        <button data-g="Girl" aria-pressed="false">Girls</button>
-        <button data-g="Boy" aria-pressed="false">Boys</button>
-      </div>
       <select id="fSize"><option value="">All sizes</option></select>
       <select id="fCat"><option value="">All types</option></select>
       <input id="fQ" type="search" inputmode="search" placeholder="#012">
-      <span class="agenote" id="ageNote" hidden></span>
       <span class="n" id="count"></span>
     </div>
     <div class="grid" id="grid"></div>
@@ -164,7 +169,7 @@
     </div>
     <div>
       <h4>Shop</h4>
-      <ul><li><a href="#watch">Videos</a></li><li><a href="#shop">All pieces</a></li><li><a href="#christmas">Christmas</a></li><li><a href="#ages">By age</a></li></ul>
+      <ul><li><a href="#watch">Videos</a></li><li><a href="#shop">All pieces</a></li><li><a href="#christmas">Christmas</a></li><li><a href="#pick">By age</a></li></ul>
     </div>
     <div>
       <h4>Contact</h4>
