@@ -402,3 +402,28 @@ footer{background:var(--green2)}
  .panel .big{max-height:70vh}
 }
 @media(max-width:759px){.panel .big{aspect-ratio:1/.82}.panel .pleft .thumbs{padding:8px 14px 0}.panel .pbody{padding-top:14px}}
+
+/* nav more visible */
+.hd nav{gap:8px}
+.hd nav a{font-size:16px;font-weight:700;color:#fff;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.hd nav a:hover{background:#fff;color:var(--red2,#b3122c);text-shadow:none}
+.hd nav a[href="#pro"]{background:#ffd400;color:#4a0a63;text-shadow:none}
+@media(max-width:759px){
+ .hd .in{flex-wrap:wrap}
+ .hd nav{display:flex;order:9;width:100%;overflow-x:auto;gap:7px;padding:2px 0 4px;scrollbar-width:none}
+ .hd nav::-webkit-scrollbar{display:none}
+ .hd nav a{font-size:14.5px;padding:8px 14px}
+}
+html{scroll-padding-top:120px}
+/* christmas grid */
+.xwrap{padding-top:10px;padding-bottom:30px}
+.xh{font-family:'DM Serif Display',Georgia,serif;font-size:28px;margin:22px 0 14px;color:inherit}
+/* pro */
+#pro{padding:56px 0;background:#fff4f1}
+.prointro{max-width:680px;font-size:17px;line-height:1.55;margin:10px 0 16px}
+.proli{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px;font-weight:600}
+.proform{display:grid;gap:10px;max-width:520px}
+.proform input,.proform select{height:52px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.xwrap .it .nm,.xwrap .it .pr,.xwrap .it .pr span{color:#fff}
+.xwrap .it .sz{color:rgba(255,255,255,.75)}
+.xwrap .xh{color:#fff}

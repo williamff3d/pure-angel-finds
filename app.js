@@ -21,6 +21,11 @@ var LANG = "sw";
 try{ LANG = localStorage.getItem("paf_lang") || "sw"; }catch(e){}
 var SW = {
 "NEW":"MPYA",
+"Professionals":"Wafanyabiashara","For businesses":"Kwa wafanyabiashara","Professional space":"Eneo la wafanyabiashara",
+"You run a shop, a market stall, a school, a nursery or an association? Pure Angel Finds also sells preloved kidswear in large quantities, sorted by size and by girl or boy. Wholesale prices on request.":"Una duka, kibanda sokoni, shule, kituo cha watoto au shirika? Pure Angel Finds pia huuza nguo za watoto za mtumba kwa wingi, zimepangwa kwa saizi na wasichana au wavulana. Bei za jumla kwa ombi.",
+"📦 Large quantities, sorted by size":"📦 Kwa wingi, zimepangwa kwa saizi","👧👦 Girls, boys, babies up to 14 years":"👧👦 Wasichana, wavulana, watoto wachanga hadi miaka 14","🚚 Delivery all over Tanzania":"🚚 Tunafikisha Tanzania nzima","💬 Wholesale prices on request on WhatsApp":"💬 Bei za jumla kwa ombi kupitia WhatsApp",
+"Type of business":"Aina ya biashara","Shop / boutique":"Duka / boutique","Market stall / reseller":"Kibanda sokoni / muuzaji","School / nursery":"Shule / kituo cha watoto","Association / NGO":"Shirika / NGO","Other":"Nyingine","How many pieces?":"Vipande vingapi?","Ask for wholesale prices":"Omba bei za jumla",
+"Your name":"Jina lako","Sizes / girls or boys (optional)":"Saizi / wasichana au wavulana (si lazima)","🎄 Our Christmas picks":"🎄 Chaguo zetu za Krismasi",
 "My cart":"Kikapu changu","View my cart":"Tazama kikapu","Your cart is empty":"Kikapu chako ni tupu","Subtotal":"Jumla ya nguo","Delivery":"Usafirishaji","Total":"Jumla kuu",
 "Where do we deliver?":"Tunakupelekea wapi?","Choose your region":"Chagua mkoa wako","Fee to be confirmed by Angel":"Gharama itathibitishwa na Angel","Your name":"Jina lako",
 "Delivery fees are paid by the customer. The price shown is an estimate: Angel confirms the exact fee on WhatsApp before you pay. Outside Dar es Salaam we send by bus.":"Gharama za usafirishaji hulipwa na mteja. Bei inayoonyeshwa ni kadirio tu: Angel atakuthibitishia gharama kamili kwenye WhatsApp kabla ya kulipa. Nje ya Dar es Salaam tunatuma kwa basi.",
@@ -78,7 +83,7 @@ function applyLang(){
   });
   Array.prototype.forEach.call(document.querySelectorAll("#langBtn [data-l]"), function(b){
     b.classList.toggle("on", b.dataset.l === LANG); });
-  var q = $("#fQ"); if (q) q.placeholder = "#012";
+  var q = $("#fQ"); if (q) q.placeholder = "#012"; if (window._setPh) window._setPh();
 }
 var wa = function(text){ return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text); };
 var title = function(i){ return (i.desc && i.desc.length > 2) ? i.desc : i.cat; };
@@ -141,10 +146,17 @@ function paintPick(){
   var def = AGES.filter(function(a){ return a.key === filt.age; })[0];
   $("#pickCount").textContent = n + " " + tr(n===1?"piece":"pieces") + who + (def ? " · " + tr(def.label) : "");
 }
+var XMAS=[114,3,84,8,4,9,112,111,118,113,115,105,2,90,76,72,107,39,74];
+function renderX(){
+  var g=$("#xgrid"); if(!g) return;
+  var list=XMAS.map(function(n){ return ITEMS.filter(function(i){return i.no===n;})[0]; }).filter(Boolean);
+  g.innerHTML=list.map(cardHTML).join("");
+}
 function render(){
   var list = visible().map(function(x,k){ return [x,k]; }).sort(function(a,b){
     var d = (AI[b[0].id]?1:0) - (AI[a[0].id]?1:0); return d || a[1]-b[1];
   }).map(function(p){ return p[0]; });
+  renderX();
   $("#count").textContent = list.length ? list.length + " " + tr("pieces") : "";
   $("#grid").innerHTML = list.length
     ? list.map(cardHTML).join("")
@@ -375,6 +387,12 @@ function wire(){
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") { closeSheet(); closeCart(); } });
   $("#bSend").addEventListener("click", openCart);
   $("#bInfo").addEventListener("click", openCart);
+  var ph=document.querySelectorAll("[data-ph]"); function setPh(){ Array.prototype.forEach.call(document.querySelectorAll("[data-ph]"), function(e){ e.placeholder=tr(e.getAttribute("data-ph")); }); } setPh(); window._setPh=setPh;
+  $("#pSend").addEventListener("click", function(){
+    var n=$("#pName").value.trim(), t=$("#pType").value, q=$("#pQty").value, nd=$("#pNeed").value.trim(), sw=LANG==="sw";
+    window.open(wa((sw?"Habari Pure Angel Finds! Naomba bei za jumla.":"Hi Pure Angel Finds! I would like wholesale prices.")
+      +(n?"\n"+(sw?"Jina: ":"Name: ")+n:"")+(t?"\n"+(sw?"Biashara: ":"Business: ")+t:"")+(q?"\n"+(sw?"Vipande: ":"Pieces: ")+q:"")+(nd?"\n"+(sw?"Mahitaji: ":"Needs: ")+nd:"")),"_blank","noopener");
+  });
   $("#cartTab").addEventListener("click", openCart); $("#cartFab").addEventListener("click", openCart);
   $("#cartSheet").addEventListener("click", function(e){
     if (e.target===this || e.target.closest("[data-cclose]")) { closeCart(); return; }
