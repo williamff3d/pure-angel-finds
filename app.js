@@ -211,7 +211,10 @@ function paintBasket(){
   basket = basket.filter(function(id){ return ITEMS.some(function(i){ return i.id === id; }); });
   var chosen = ITEMS.filter(function(i){ return basket.indexOf(i.id) > -1; });
   var total = chosen.reduce(function(a,i){ return a + (i.price||0); }, 0);
-  $("#bask").classList.toggle("on", chosen.length > 0);
+  var cb1=$("#cBadge1"), cb2=$("#cBadge2"), f=$("#cartFab"), n=chosen.length;
+  if(cb1){ cb1.textContent=n; cb1.hidden=!n; } if(cb2) cb2.textContent=n; if(f) f.hidden=!n;
+  if(n!==window._pn){ [$("#cartTab"),f].forEach(function(el){ if(!el) return; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }); window._pn=n; }
+  $("#bask").classList.toggle("on", false);
   $("#bCount").textContent = chosen.length + " " + tr(chosen.length>1?"pieces":"piece");
   $("#bTotal").textContent = money(total) + " TSh";
 }
@@ -370,6 +373,7 @@ function wire(){
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") { closeSheet(); closeCart(); } });
   $("#bSend").addEventListener("click", openCart);
   $("#bInfo").addEventListener("click", openCart);
+  $("#cartTab").addEventListener("click", openCart); $("#cartFab").addEventListener("click", openCart);
   $("#cartSheet").addEventListener("click", function(e){
     if (e.target===this || e.target.closest("[data-cclose]")) { closeCart(); return; }
     var r=e.target.closest("[data-crm]"); if(r){ toggle(r.dataset.crm); openCart(); return; }
