@@ -504,3 +504,18 @@ html{scroll-padding-top:120px}
 .pphotos.on .pol.p2{grid-column:auto;width:auto;justify-self:stretch}
 .pphotos.on .pol{padding:5px}
 }
+
+/* panier : coordonnées client */
+.cdel textarea,.ccus input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;margin-top:8px;box-sizing:border-box}
+.cdel textarea{resize:vertical}
+.ccus{margin:12px 0}.ccus .cdh{margin-bottom:2px}
+.ccus .c2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ccus .c2 input{margin-top:8px}
+.ccus.need input:placeholder-shown{border-color:#d33;box-shadow:0 0 0 3px rgba(211,51,51,.15)}
+
+/* minimum 3 pièces */
+.cmin{border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;margin:4px 0 12px}
+.cmin.warn{background:#fff3cd;color:#7a5200;border:1px solid #ffd400}
+.cmin.ok{background:#e7f8ee;color:#14663a;border:1px solid #9be0b8}
+.cmin.shake{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.btn.wa.dis{opacity:.45}
+.note.min{font-weight:700;color:#7a5200}
