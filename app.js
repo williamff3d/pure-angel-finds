@@ -21,6 +21,11 @@ var LANG = "sw";
 try{ LANG = localStorage.getItem("paf_lang") || "sw"; }catch(e){}
 var SW = {
 "NEW":"MPYA",
+"My cart":"Kikapu changu","View my cart":"Tazama kikapu","Your cart is empty":"Kikapu chako ni tupu","Subtotal":"Jumla ya nguo","Delivery":"Usafirishaji","Total":"Jumla kuu",
+"Where do we deliver?":"Tunakupelekea wapi?","Choose your region":"Chagua mkoa wako","Fee to be confirmed by Angel":"Gharama itathibitishwa na Angel","Your name":"Jina lako",
+"Delivery fees are paid by the customer. Angel confirms the exact fee on WhatsApp before you pay. Outside Dar es Salaam we send by bus.":"Gharama za usafirishaji hulipwa na mteja. Angel atakuthibitishia gharama kamili kwenye WhatsApp kabla ya kulipa. Nje ya Dar es Salaam tunatuma kwa basi.",
+"Send my cart on WhatsApp":"Tuma kikapu kwenye WhatsApp","Remove":"Ondoa","Delivery available all over Tanzania":"Tunafikisha Tanzania nzima","Delivery all over Tanzania":"Tunafikisha Tanzania nzima","Other region":"Mkoa mwingine","Continue shopping":"Endelea kuchagua","to be confirmed":"itathibitishwa",
+"📦 Delivery all over Tanzania":"📦 Tunafikisha Tanzania nzima","Delivery possible all over Tanzania":"Usafirishaji unawezekana Tanzania nzima","Region":"Mkoa","Name":"Jina",
 "🎄 Christmas is coming — <b>new pieces every week</b> · Delivery all over Tanzania":"🎄 Krismasi inakaribia — <b>nguo mpya kila wiki</b> · Tunafikisha Tanzania nzima",
 "Shop all":"Nguo zote","Christmas":"Krismasi","Videos":"Video","Join us":"Jiunge nasi",
 "Dressed for<br>the <em>season</em>":"Wavishe kwa<br>msimu wa <em>sikukuu</em>",
@@ -187,6 +192,7 @@ function openItem(id){
     + '<a class="btn wa" href="' + (LANG==="sw" ? wa("Habari Pure Angel Finds! Ningependa kuagiza " + no3(i.no) + " — " + title(i) + " — " + sizeLbl(i.size) + " — " + money(i.price) + " TSh. Bado ipo?") : wa("Hi Pure Angel Finds! I would like to order " + no3(i.no) + " — " + title(i) + " — " + i.size + " — " + money(i.price) + " TSh. Is it still available?")) + '" target="_blank" rel="noopener">'
     + '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M24 4C13 4 4 13 4 24c0 3.5.9 6.8 2.6 9.8L4 44l10.5-2.5c2.9 1.6 6.1 2.5 9.5 2.5 11 0 20-9 20-20S35 4 24 4zm11.5 25.6c-.5 1.4-2.8 2.7-3.9 2.8-1 .1-2.3.2-3.7-.2-.8-.3-1.9-.6-3.3-1.2-5.8-2.5-9.6-8.3-9.9-8.7-.3-.4-2.4-3.2-2.4-6.1s1.5-4.3 2-4.9c.5-.6 1.1-.7 1.5-.7h1.1c.3 0 .8-.1 1.3 1 .5 1.2 1.7 4.1 1.8 4.4.1.3.2.6 0 1-.2.4-.3.6-.6.9l-.9 1c-.3.3-.6.6-.3 1.2.3.6 1.5 2.5 3.2 4 2.2 1.9 4 2.5 4.6 2.8.6.3.9.2 1.2-.1.3-.4 1.4-1.7 1.8-2.2.4-.6.8-.5 1.3-.3.5.2 3.4 1.6 3.9 1.9.6.3 1 .4 1.1.7.2.2.2 1.3-.3 2.7z"/></svg>'
     + tr('Order on WhatsApp') + '</a>'
+    + '<p class="note ship">📦 ' + tr("Delivery possible all over Tanzania") + '</p>'
     + '<p class="note">' + tr("We confirm on WhatsApp that the piece is still available.") + '</p>'
     + '</div></div>';
   $("#sheet").hidden = false;
@@ -219,6 +225,50 @@ function sendBasket(){
   window.open(wa(LANG==="sw"
     ? "Habari Pure Angel Finds! Ningependa kuagiza:\n" + lines + "\n\nJumla: " + money(total) + " TSh\nBado zipo?"
     : "Hi Pure Angel Finds! I would like to order:\n" + lines + "\n\nTotal: " + money(total) + " TSh\nAre they still available?"), "_blank", "noopener");
+}
+
+
+/* ---------- cart ---------- */
+var REGIONS=["Dar es Salaam","Zanzibar","Arusha","Mwanza","Dodoma","Mbeya","Morogoro","Tanga","Moshi (Kilimanjaro)","Other region"];
+var FEES={}; /* e.g. {"Dar es Salaam":5000,"Arusha":8000} — empty = Angel confirms the fee */
+var cartRegion="", cartName="";
+try{ cartRegion=localStorage.getItem("paf_region")||""; cartName=localStorage.getItem("paf_name")||""; }catch(e){}
+function chosenItems(){ return ITEMS.filter(function(i){ return basket.indexOf(i.id) > -1; }); }
+function feeOf(){ return cartRegion && FEES[cartRegion]!=null ? FEES[cartRegion] : null; }
+function openCart(){
+  var ch=chosenItems(), sub=ch.reduce(function(a,i){return a+(i.price||0);},0), fee=feeOf();
+  var h='<div class="cartp" role="dialog" aria-label="'+tr("My cart")+'"><button class="x" data-cclose aria-label="Close">×</button>'
+   +'<h3 class="ctt">🛍️ '+tr("My cart")+'</h3>';
+  if(!ch.length){ h+='<p class="cempty">'+tr("Your cart is empty")+'</p><button class="btn add" data-cclose>'+tr("Continue shopping")+'</button></div>'; }
+  else{
+    h+='<ul class="clist">'+ch.map(function(i){
+      return '<li><img src="'+cardSrc(i)+'" alt="" class="'+(AI[i.id]?'ai':'')+'"><div class="ci"><b>'+no3(i.no)+' · '+esc(title(i))+'</b><span>'+esc(sizeLbl(i.size))+'</span><em>'+money(i.price)+' TSh</em></div><button class="crm" data-crm="'+i.id+'" aria-label="'+tr("Remove")+'">×</button></li>';
+    }).join("")+'</ul>'
+    +'<div class="cdel"><div class="cdh">📦 '+tr("Where do we deliver?")+'</div>'
+    +'<select id="cReg"><option value="">'+tr("Choose your region")+'</option>'+REGIONS.map(function(r){return '<option value="'+r+'"'+(r===cartRegion?' selected':'')+'>'+(r==="Other region"?tr(r):r)+'</option>';}).join("")+'</select>'
+    +'<p class="cn">'+tr("Delivery fees are paid by the customer. Angel confirms the exact fee on WhatsApp before you pay. Outside Dar es Salaam we send by bus.")+'</p></div>'
+    +'<input id="cName" type="text" placeholder="'+tr("Your name")+'" value="'+esc(cartName)+'">'
+    +'<div class="ctot"><div><span>'+tr("Subtotal")+'</span><b>'+money(sub)+' TSh</b></div>'
+    +'<div><span>'+tr("Delivery")+(cartRegion?' · '+(cartRegion==="Other region"?tr(cartRegion):cartRegion):'')+'</span><b>'+(fee!=null?money(fee)+' TSh':tr("Fee to be confirmed by Angel"))+'</b></div>'
+    +'<div class="cg"><span>'+tr("Total")+'</span><b>'+money(sub+(fee||0))+' TSh'+(fee==null?' +':'')+'</b></div></div>'
+    +'<button class="btn wa" data-csend><svg viewBox="0 0 48 48"><path fill="currentColor" d="M24 4C13 4 4 13 4 24c0 3.5.9 6.8 2.6 9.8L4 44l10.5-2.5c2.9 1.6 6.1 2.5 9.5 2.5 11 0 20-9 20-20S35 4 24 4zm11.5 25.6c-.5 1.4-2.8 2.7-3.9 2.8-1 .1-2.3.2-3.7-.2-.8-.3-1.9-.6-3.3-1.2-5.8-2.5-9.6-8.3-9.9-8.7-.3-.4-2.4-3.2-2.4-6.1s1.5-4.3 2-4.9c.5-.6 1.1-.7 1.5-.7h1.1c.3 0 .8-.1 1.3 1 .5 1.2 1.7 4.1 1.8 4.4.1.3.2.6 0 1-.2.4-.3.6-.6.9l-.9 1c-.3.3-.6.6-.3 1.2.3.6 1.5 2.5 3.2 4 2.2 1.9 4 2.5 4.6 2.8.6.3.9.2 1.2-.1.3-.4 1.4-1.7 1.8-2.2.4-.6.8-.5 1.3-.3.5.2 3.4 1.6 3.9 1.9.6.3 1 .4 1.1.7.2.2.2 1.3-.3 2.7z"/></svg>'+tr("Send my cart on WhatsApp")+'</button>'
+    +'<button class="btn rm" data-cclose>'+tr("Continue shopping")+'</button></div>';
+  }
+  var c=$("#cartSheet"); c.innerHTML=h; c.hidden=false; document.body.style.overflow="hidden";
+}
+function closeCart(){ var c=$("#cartSheet"); c.hidden=true; c.innerHTML=""; document.body.style.overflow=""; }
+function sendCart(){
+  var ch=chosenItems(); if(!ch.length) return;
+  var sub=ch.reduce(function(a,i){return a+(i.price||0);},0), fee=feeOf(), sw=LANG==="sw";
+  var lines=ch.map(function(i){ return no3(i.no)+" — "+title(i)+" — "+(sw?sizeLbl(i.size):i.size)+" — "+money(i.price)+" TSh"; }).join("\n");
+  var reg=cartRegion||(sw?"(sijachagua)":"(not chosen)");
+  var msg=(sw?"Habari Pure Angel Finds! Ningependa kuagiza:\n":"Hi Pure Angel Finds! I would like to order:\n")+lines
+   +"\n\n"+(sw?"Jumla ya nguo: ":"Subtotal: ")+money(sub)+" TSh"
+   +"\n"+(sw?"Mkoa: ":"Region: ")+reg
+   +"\n"+(sw?"Usafirishaji: ":"Delivery: ")+(fee!=null?money(fee)+" TSh":(sw?"tafadhali nithibitishie gharama":"please confirm the fee"))
+   +(cartName?"\n"+(sw?"Jina: ":"Name: ")+cartName:"")
+   +"\n\n"+(sw?"Bado zipo?":"Are they still available?");
+  window.open(wa(msg),"_blank","noopener");
 }
 
 /* ---------- join ---------- */
@@ -317,8 +367,18 @@ function wire(){
     var t = e.target.closest("[data-tog]");
     if (t){ toggle(t.dataset.tog); openItem(t.dataset.tog); }
   });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
-  $("#bSend").addEventListener("click", sendBasket);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") { closeSheet(); closeCart(); } });
+  $("#bSend").addEventListener("click", openCart);
+  $("#bInfo").addEventListener("click", openCart);
+  $("#cartSheet").addEventListener("click", function(e){
+    if (e.target===this || e.target.closest("[data-cclose]")) { closeCart(); return; }
+    var r=e.target.closest("[data-crm]"); if(r){ toggle(r.dataset.crm); openCart(); return; }
+    if (e.target.closest("[data-csend]")) sendCart();
+  });
+  $("#cartSheet").addEventListener("change", function(e){
+    if(e.target.id==="cReg"){ cartRegion=e.target.value; try{localStorage.setItem("paf_region",cartRegion);}catch(x){} var n=$("#cName"); if(n) cartName=n.value; openCart(); }
+  });
+  $("#cartSheet").addEventListener("input", function(e){ if(e.target.id==="cName"){ cartName=e.target.value; try{localStorage.setItem("paf_name",cartName);}catch(x){} } });
   $("#addKid").addEventListener("click", addKid);
   $("#joinForm").addEventListener("submit", submitJoin);
   $("#kids").addEventListener("click", function(e){

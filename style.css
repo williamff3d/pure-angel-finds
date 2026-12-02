@@ -343,3 +343,29 @@ footer{background:var(--green2)}
 .it .nw b{font-size:13px;font-weight:900;letter-spacing:1.2px}
 .it .nw i{font-style:normal;font-size:12px;animation:nwtw 1.6s ease-in-out infinite}
 @keyframes nwtw{50%{transform:scale(1.4) rotate(15deg)}}
+
+/* cart */
+.bask .n{cursor:pointer}
+.bask .n::after{content:" ›";opacity:.8}
+.cartp{background:var(--cream);width:100%;max-width:520px;max-height:94vh;overflow-y:auto;border-radius:16px 16px 0 0;animation:up .24s ease-out;position:relative;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.sheet:has(.cartp){align-items:center}.cartp{border-radius:10px}}
+.cartp .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:#fff;font-size:20px;line-height:32px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.ctt{font-family:'DM Serif Display',Georgia,serif;font-size:26px;margin:0 0 12px}
+.cempty{color:var(--soft);margin:18px 0}
+.clist{list-style:none;margin:0 0 14px;padding:0}
+.clist li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.clist img{width:62px;height:62px;border-radius:8px;object-fit:cover;object-position:50% 18%;background:var(--sand);flex:none}
+.clist .ci{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.clist .ci span{color:var(--soft);font-size:12.5px}.clist .ci em{font-style:normal;font-weight:700}
+.crm{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);font-size:18px;color:var(--soft);background:#fff}
+.cdel{background:#fff;border:1px dashed #c9b7a8;border-radius:12px;padding:12px;margin:6px 0 10px}
+.cdh{font-weight:700;margin-bottom:8px}
+.cdel select,#cName{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+#cName{margin-bottom:12px}
+.cn{font-size:12px;color:var(--soft);margin:8px 0 0;line-height:1.4}
+.ctot>div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14.5px}
+.ctot .cg{border-top:2px solid var(--ink);margin-top:6px;padding-top:9px;font-size:17px;font-weight:700}
+.cartp .btn{margin-top:10px}
+.note.ship{color:var(--violet);font-weight:600;margin-top:10px}
+.hship{position:absolute;left:12px;bottom:8px;z-index:5;background:#ffd400;color:#6a0f8a;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.3);transform:rotate(-2deg);letter-spacing:.2px}
+@media(min-width:760px){.hship{font-size:16px;left:20px;bottom:22px;padding:10px 18px}}
