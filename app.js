@@ -21,6 +21,7 @@ var LANG = "sw";
 try{ LANG = localStorage.getItem("paf_lang") || "sw"; }catch(e){}
 var SW = {
 "NEW":"MPYA",
+"← Back to the shop":"← Rudi dukani",
 "Address or delivery place":"Anwani au mahali pa kupelekewa","Example: Dar es Salaam, Temeke · Mbeya · Arusha":"Mfano: Dar es Salaam, Temeke · Mbeya · Arusha",
 "You run a shop, a market stall, a school, a nursery or an association? Pure Angel Finds also sells preloved kidswear in large quantities, sorted by size and by girl or boy.":"Una duka, kibanda sokoni, shule, kituo cha watoto au shirika? Pure Angel Finds pia huuza nguo za watoto za mtumba kwa wingi, zimepangwa kwa saizi na wasichana au wavulana.",
 "✅ Sorted, washed, stain-free clothes":"✅ Nguo zimepangwa, zimefuliwa, hazina madoa","📉 Sliding prices: the more pieces, the lower the price":"📉 Bei hushuka: kadiri unavyochukua vipande vingi, ndivyo bei inavyopungua","📦 Minimum 50 pieces":"📦 Kiwango cha chini: vipande 50",
@@ -399,7 +400,7 @@ function wire(){
   $("#bSend").addEventListener("click", openCart);
   $("#bInfo").addEventListener("click", openCart);
   var ph=document.querySelectorAll("[data-ph]"); function setPh(){ Array.prototype.forEach.call(document.querySelectorAll("[data-ph]"), function(e){ e.placeholder=tr(e.getAttribute("data-ph")); }); } setPh(); window._setPh=setPh;
-  $("#pSend").addEventListener("click", function(){
+  if($("#pSend")) $("#pSend").addEventListener("click", function(){
     var n=$("#pName").value.trim(), t=$("#pType").value, q=$("#pQty").value, nd=$("#pNeed").value.trim(), sw=LANG==="sw";
     window.open(wa((sw?"Habari Pure Angel Finds! Naomba bei za jumla.":"Hi Pure Angel Finds! I would like wholesale prices.")
       +(n?"\n"+(sw?"Jina: ":"Name: ")+n:"")+(t?"\n"+(sw?"Biashara: ":"Business: ")+t:"")+(q?"\n"+(sw?"Vipande: ":"Pieces: ")+q:"")+(nd?"\n"+(sw?"Mahitaji: ":"Needs: ")+nd:"")),"_blank","noopener");
