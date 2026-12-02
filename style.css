@@ -406,8 +406,8 @@ footer{background:var(--green2)}
 /* nav more visible */
 .hd nav{gap:8px}
 .hd nav a{font-size:16px;font-weight:700;color:#fff;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-.hd nav a:hover{background:#fff;color:var(--red2,#b3122c);text-shadow:none}
-.hd nav a[href="#pro"]{background:#ffd400;color:#4a0a63;text-shadow:none}
+
+.hd nav a:hover{background:#ffd400;color:#4a0a63}
 @media(max-width:759px){
  .hd .in{flex-wrap:wrap}
  .hd nav{display:flex;order:9;width:100%;overflow-x:auto;gap:7px;padding:2px 0 4px;scrollbar-width:none}
@@ -432,3 +432,15 @@ html{scroll-padding-top:120px}
 .fbar select,.fbar input{height:50px;font-size:17px;font-weight:700;padding:0 20px;border:2px solid #6a0f8a;border-radius:99px;background:#fff;color:#4a0a63}
 .fbar .n{color:#4a0a63;font-weight:800;font-size:15px;margin-left:auto}
 @media(max-width:600px){.fbar{border-radius:26px;padding:12px}.fbar select,.fbar input{height:46px;font-size:15px;padding:0 14px}.fbar select{flex:1 1 40%}.fbar input{flex:1 1 100%}}
+
+.prointro{max-width:760px}
+.progrid{display:grid;gap:28px;grid-template-columns:1fr}
+@media(min-width:900px){.progrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.proli{margin:0 0 20px}
+.pidea{background:linear-gradient(135deg,#6a0f8a,#e0148c);color:#fff;border-radius:18px;padding:24px;box-shadow:0 10px 26px rgba(106,15,138,.3)}
+.pidea .pk{display:inline-block;background:#ffd400;color:#4a0a63;font-weight:800;font-size:13px;padding:6px 12px;border-radius:99px;margin-bottom:12px}
+.pidea h3{font-family:'DM Serif Display',Georgia,serif;font-size:26px;line-height:1.15;margin:0 0 12px;color:#fff}
+.pidea ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px}
+.pidea p{margin:0;opacity:.92;font-size:14.5px}
+.pphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.pphotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.18)}

@@ -21,6 +21,11 @@ var LANG = "sw";
 try{ LANG = localStorage.getItem("paf_lang") || "sw"; }catch(e){}
 var SW = {
 "NEW":"MPYA",
+"You run a shop, a market stall, a school, a nursery or an association? Pure Angel Finds also sells preloved kidswear in large quantities, sorted by size and by girl or boy.":"Una duka, kibanda sokoni, shule, kituo cha watoto au shirika? Pure Angel Finds pia huuza nguo za watoto za mtumba kwa wingi, zimepangwa kwa saizi na wasichana au wavulana.",
+"✅ Sorted, washed, stain-free clothes":"✅ Nguo zimepangwa, zimefuliwa, hazina madoa","📉 Sliding prices: the more pieces, the lower the price":"📉 Bei hushuka: kadiri unavyochukua vipande vingi, ndivyo bei inavyopungua","📦 Minimum 50 pieces":"📦 Kiwango cha chini: vipande 50",
+"Starting my own business":"Naanzisha biashara yangu","💡 Ideal to start your own business":"💡 Bora kuanzisha biashara yako mwenyewe","Start your kids clothing business with little money":"Anzisha biashara ya nguo za watoto kwa mtaji mdogo",
+"Buy in bulk, resell piece by piece":"Nunua kwa jumla, uza kipande kimoja kimoja","Sell from home, at the market, on WhatsApp or Instagram":"Uza nyumbani, sokoni, WhatsApp au Instagram","Clothes ready to sell: no sorting, no washing":"Nguo tayari kuuzwa: hakuna kupanga wala kufua","Parents always need the next size":"Wazazi daima wanahitaji saizi inayofuata","Tell us your budget and your customers. We help you choose the right sizes.":"Tuambie bajeti yako na wateja wako. Tunakusaidia kuchagua saizi sahihi.",
+
 "Professionals":"Wafanyabiashara","For businesses":"Kwa wafanyabiashara","Professional space":"Eneo la wafanyabiashara",
 "You run a shop, a market stall, a school, a nursery or an association? Pure Angel Finds also sells preloved kidswear in large quantities, sorted by size and by girl or boy. Wholesale prices on request.":"Una duka, kibanda sokoni, shule, kituo cha watoto au shirika? Pure Angel Finds pia huuza nguo za watoto za mtumba kwa wingi, zimepangwa kwa saizi na wasichana au wavulana. Bei za jumla kwa ombi.",
 "📦 Large quantities, sorted by size":"📦 Kwa wingi, zimepangwa kwa saizi","👧👦 Girls, boys, babies up to 14 years":"👧👦 Wasichana, wavulana, watoto wachanga hadi miaka 14","🚚 Delivery all over Tanzania":"🚚 Tunafikisha Tanzania nzima","💬 Wholesale prices on request on WhatsApp":"💬 Bei za jumla kwa ombi kupitia WhatsApp",
@@ -441,3 +446,7 @@ fetch("ai.json?v=" + Date.now()).then(function(r){ return r.json(); }).then(func
       x.fillStyle="rgba("+q.k+","+a+")";star(q.x,q.y,q.r*(.6+a*.8))});
     requestAnimationFrame(t)})();
 })();
+
+/* pro photos: shown only if the files exist */
+(function(){ var box=document.getElementById("pPhotos"); if(!box) return;
+  [1,2,3].forEach(function(n){ var im=new Image(); im.alt=""; im.loading="lazy"; im.onload=function(){ box.appendChild(im); }; im.src="img/pro"+n+".webp"; }); })();
