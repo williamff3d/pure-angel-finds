@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pure Angel Finds — Preloved Kidswear, Dar es Salaam</title>
 <meta name="description" content="Nguo za watoto za mtumba. Carefully chosen preloved clothes for girls and boys in Dar es Salaam. One of each piece. Order on WhatsApp.">
-<meta name="theme-color" content="#6a0f8a">
+<meta name="theme-color" content="#b3122c">
 <meta property="og:title" content="Pure Angel Finds — Preloved Kidswear">
 <meta property="og:description" content="Nguo za watoto za mtumba ✨ One of each piece · Dar es Salaam · Order on WhatsApp">
 <meta property="og:type" content="website">
@@ -13,17 +13,18 @@
 <link rel="icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lora:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lora:ital,wght@0,600;0,700;1,600;1,700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <div class="announce">🎄 Christmas is coming — <b>new pieces every week</b> · Delivery in Dar es Salaam</div>
 
 <header class="hd">
   <div class="in">
     <a class="brand" href="#top">
-      <img src="icon_white.svg" alt="">
+      <img src="logo.png" alt="" width="64" height="36">
       <span class="t">Pure <i>Angel</i> Finds</span>
     </a>
     <nav>
@@ -40,21 +41,19 @@
 </header>
 
 <div id="top" class="hero">
-  <div class="hgrid">
-    <div class="htx">
-      <div class="kick">Nguo za watoto za mtumba</div>
-      <h1>Dressed for<br>the season</h1>
-      <p>Carefully chosen preloved pieces. One of each — when it is gone, it is gone.</p>
-      <a class="cta" href="#shop">Shop the collection →</a>
-    </div>
-    <div class="hslides" id="heroSlides" aria-hidden="true">
-      <img src="img/slide1.webp" alt="" class="on" fetchpriority="high">
-      <img src="img/slide2.webp" alt="" loading="lazy">
-      <img src="img/slide3.webp" alt="" loading="lazy">
-      <img src="img/slide4.webp" alt="" loading="lazy">
-      <img src="img/slide5.webp" alt="" loading="lazy">
-      <div class="hdots" id="heroDots"></div>
-    </div>
+  <div class="hslides" id="heroSlides" aria-hidden="true">
+    <img src="img/slide1.webp" alt="" class="on" fetchpriority="high">
+    <img src="img/slide2.webp" alt="" loading="lazy">
+    <img src="img/slide3.webp" alt="" loading="lazy">
+    <img src="img/slide4.webp" alt="" loading="lazy">
+    <img src="img/slide5.webp" alt="" loading="lazy">
+    <div class="hdots" id="heroDots"></div>
+  </div>
+  <div class="htx">
+    <div class="kick">Nguo za watoto za mtumba</div>
+    <h1>Dressed for<br>the <em>season</em></h1>
+    <p>Carefully chosen preloved pieces. One of each — when it is gone, it is gone.</p>
+    <a class="cta" href="#shop">Shop the collection →</a>
   </div>
 </div>
 
@@ -72,8 +71,8 @@
     <div class="eyebrow">Find their size in two taps</div>
     <h2 class="ttl">Who are we dressing?</h2>
     <div class="gsel" id="gSel">
-      <button data-pg="Girl" aria-pressed="false">👧 Girls</button>
-      <button data-pg="Boy" aria-pressed="false">👦 Boys</button>
+      <button data-pg="Girl" aria-pressed="false"><span class="ic">👧</span> Girls</button>
+      <button data-pg="Boy" aria-pressed="false"><span class="ic">👦</span> Boys</button>
     </div>
     <div class="asel" id="aSel">
       <button data-pa="" aria-pressed="true">All ages</button>
@@ -102,6 +101,7 @@
 
 <div class="band" id="christmas">
   <div class="in">
+    <div class="xim"><img src="img/xmas.jpg" alt="" loading="lazy"></div>
     <div class="tx">
       <div class="eyebrow">Christmas 2026</div>
       <h2>Something special<br>under the tree</h2>
@@ -153,7 +153,7 @@
 <footer>
   <div class="in">
     <div>
-      <div class="fb"><img src="icon_color.svg" alt=""><span class="fn">Pure <i>Angel</i> Finds</span></div>
+      <div class="fb"><img src="logo.png" alt="" width="64" height="36"><span class="fn">Pure <i>Angel</i> Finds</span></div>
       <p>Carefully chosen preloved clothes for girls and boys in Dar es Salaam. One of each piece.</p>
       <div class="soc">
         <a id="fWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">

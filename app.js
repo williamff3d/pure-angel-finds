@@ -249,3 +249,18 @@ fetch("data.json?v=" + Date.now()).then(function(r){ return r.json(); }).then(fu
   wire();
 });
 })();
+
+/* ---------- snow ---------- */
+(function(){
+  var c=document.getElementById("snow"); if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var x=c.getContext("2d"),W,H,F=[],N=window.innerWidth<700?34:60;
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+  size(); addEventListener("resize",size);
+  for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.35+Math.random()*.9,d:Math.random()*6});
+  (function t(){
+    x.clearRect(0,0,W,H); x.fillStyle="rgba(255,255,255,.9)";
+    F.forEach(function(f){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.5;
+      if(f.y>H){f.y=-5;f.x=Math.random()*W}
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill();x.strokeStyle="rgba(150,170,200,.55)";x.lineWidth=.8;x.stroke()});
+    requestAnimationFrame(t)})();
+})();
