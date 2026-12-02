@@ -427,3 +427,8 @@ html{scroll-padding-top:120px}
 .xwrap .it .nm,.xwrap .it .pr,.xwrap .it .pr span{color:#fff}
 .xwrap .it .sz{color:rgba(255,255,255,.75)}
 .xwrap .xh{color:#fff}
+/* filter bar: yellow pill (option C) */
+.fbar{background:#ffd400;padding:14px 16px;border-radius:99px;gap:12px;box-shadow:0 6px 18px rgba(0,0,0,.2);border:3px solid #6a0f8a}
+.fbar select,.fbar input{height:50px;font-size:17px;font-weight:700;padding:0 20px;border:2px solid #6a0f8a;border-radius:99px;background:#fff;color:#4a0a63}
+.fbar .n{color:#4a0a63;font-weight:800;font-size:15px;margin-left:auto}
+@media(max-width:600px){.fbar{border-radius:26px;padding:12px}.fbar select,.fbar input{height:46px;font-size:15px;padding:0 14px}.fbar select{flex:1 1 40%}.fbar input{flex:1 1 100%}}
