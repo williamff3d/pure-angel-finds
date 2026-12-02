@@ -84,9 +84,12 @@ function slides(){
   var ds = dots.querySelectorAll("i"); ds[0].classList.add("on");
   var k = 0;
   setInterval(function(){
-    imgs[k].classList.remove("on"); ds[k].classList.remove("on");
+    var prev = k;
     k = (k + 1) % imgs.length;
-    imgs[k].classList.add("on"); ds[k].classList.add("on");
+    imgs[prev].classList.remove("on"); imgs[prev].classList.add("prev");
+    imgs[k].classList.add("on");
+    ds[prev].classList.remove("on"); ds[k].classList.add("on");
+    setTimeout(function(){ imgs[prev].classList.remove("prev"); }, 950);
   }, 4200);
 }
 
