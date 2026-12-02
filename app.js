@@ -21,13 +21,13 @@ var LANG = "sw";
 try{ LANG = localStorage.getItem("paf_lang") || "sw"; }catch(e){}
 var SW = {
 "NEW":"MPYA",
-"🎄 Christmas is coming — <b>new pieces every week</b> · Delivery in Dar es Salaam":"🎄 Krismasi inakaribia — <b>nguo mpya kila wiki</b> · Tunafikisha Dar es Salaam",
+"🎄 Christmas is coming — <b>new pieces every week</b> · Delivery all over Tanzania":"🎄 Krismasi inakaribia — <b>nguo mpya kila wiki</b> · Tunafikisha Tanzania nzima",
 "Shop all":"Nguo zote","Christmas":"Krismasi","Videos":"Video","Join us":"Jiunge nasi",
 "Dressed for<br>the <em>season</em>":"Wavishe kwa<br>msimu wa <em>sikukuu</em>",
 "Carefully chosen preloved pieces. One of each — when it is gone, it is gone.":"Nguo za watoto zilizochaguliwa kwa makini. Kipande kimoja tu — kikiisha, kimeisha.",
 "Shop the collection →":"Tazama mkusanyiko →",
 "👗 <b>One of each piece</b>":"👗 <b>Kipande kimoja kimoja</b>",
-"📦 <b>Delivery</b> in Dar es Salaam":"📦 <b>Tunafikisha</b> Dar es Salaam",
+"📦 <b>Delivery</b> all over Tanzania":"📦 <b>Tunafikisha</b> Tanzania nzima",
 "💬 Order on <b>WhatsApp</b>":"💬 Agiza kupitia <b>WhatsApp</b>",
 "🎂 <b>Birthday gift</b> for every child":"🎂 <b>Zawadi ya siku ya kuzaliwa</b> kwa kila mtoto",
 "Find their size in two taps":"Pata saizi yao kwa mibonyezo miwili",
