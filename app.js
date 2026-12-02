@@ -130,7 +130,9 @@ function paintPick(){
   $("#pickCount").textContent = n + " " + tr(n===1?"piece":"pieces") + who + (def ? " · " + tr(def.label) : "");
 }
 function render(){
-  var list = visible();
+  var list = visible().map(function(x,k){ return [x,k]; }).sort(function(a,b){
+    var d = (AI[b[0].id]?1:0) - (AI[a[0].id]?1:0); return d || a[1]-b[1];
+  }).map(function(p){ return p[0]; });
   $("#count").textContent = list.length ? list.length + " " + tr("pieces") : "";
   $("#grid").innerHTML = list.length
     ? list.map(cardHTML).join("")
