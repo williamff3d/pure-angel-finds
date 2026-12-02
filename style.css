@@ -334,3 +334,5 @@ footer{background:var(--green2)}
 .hsoc a{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:transform .2s}
 .hsoc a:hover{transform:translateY(-2px) scale(1.05)}
 .hsoc svg{width:28px;height:28px;display:block}
+/* Article number: black pill, bottom-right (never over faces) */
+.it .ref{top:auto!important;left:auto!important;right:8px;bottom:8px;background:#141018!important;color:#fff!important;border-radius:99px;font-weight:700;letter-spacing:.5px;padding:4px 10px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
