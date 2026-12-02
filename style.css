@@ -392,3 +392,12 @@ footer{background:var(--green2)}
  .hd .wa{padding:9px}
 }
 @media(max-width:440px){.hd .brand .t{display:none}.hd .brand img{width:52px}}
+/* item sheet: photo + thumbs left, info right */
+@media(min-width:760px){
+ .panel{align-items:start;max-width:1000px}
+ .panel .pleft{display:flex;flex-direction:column}
+ .panel .pleft .thumbs{padding:12px 0 14px 14px}
+ .panel .pleft .thumbs button{width:64px;height:64px}
+ .panel .pbody{padding:34px 30px 24px;align-self:center}
+ .panel .big{max-height:70vh}
+}

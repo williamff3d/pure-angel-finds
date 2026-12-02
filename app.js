@@ -175,8 +175,8 @@ function openItem(id){
   var inB = basket.indexOf(id) > -1;
   $("#sheet").innerHTML = '<div class="panel" role="dialog" aria-label="' + no3(i.no) + '">'
     + '<button class="x" data-close aria-label="Close">×</button>'
-    + '<img class="big' + (AI[i.id] ? ' ai' : '') + '" id="bigimg" src="' + cardSrc(i) + '" alt="' + esc(title(i)) + '" width="440" height="440">'
-    + (AI[id] ? '<div class="thumbs"><button class="on" data-src="img/a/' + id + '.webp" aria-label="Photo 1"><img src="img/a/' + id + '.webp" alt=""></button><button data-src="img/p/' + id + '.webp" aria-label="Photo 2"><img src="img/p/' + id + '.webp" alt=""></button></div>' : '')
+    + '<div class="pleft"><img class="big' + (AI[i.id] ? ' ai' : '') + '" id="bigimg" src="' + cardSrc(i) + '" alt="' + esc(title(i)) + '" width="440" height="440">'
+    + (AI[id] ? '<div class="thumbs"><button class="on" data-src="img/a/' + id + '.webp" aria-label="Photo 1"><img src="img/a/' + id + '.webp" alt=""></button><button data-src="img/p/' + id + '.webp" aria-label="Photo 2"><img src="img/p/' + id + '.webp" alt=""></button></div>' : '') + '</div>'
     + '<div class="pbody">'
     + '<div class="pref">' + no3(i.no) + '</div>'
     + '<h3 class="pnm">' + esc(title(i)) + '</h3>'
