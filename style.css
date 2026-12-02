@@ -45,7 +45,11 @@ h2.ttl{font-size:clamp(25px,5.4vw,38px);font-weight:700;letter-spacing:-.9px;lin
 .hero .box{max-width:var(--max);margin:0 auto;padding:0 20px;width:100%}
 .hero .in{max-width:40%}
 @media(max-width:860px){.hero .in{max-width:62%}}
-@media(max-width:600px){.hero .cap{align-items:flex-start;padding-top:7vw}.hero .in{max-width:76%}}
+@media(max-width:600px){
+  .hero .cap{position:static;display:block;background:var(--cream);padding:26px 0 18px}
+  .hero .in{max-width:100%}
+  .hero p{max-width:34ch}
+}
 .hero .kick{font-family:Lora,serif;font-style:italic;font-size:clamp(14px,3.4vw,19px);color:var(--rose)}
 .hero h1{font-size:clamp(28px,7vw,60px);font-weight:700;letter-spacing:-1.8px;line-height:1.02;margin-top:6px}
 .hero p{margin-top:12px;font-size:clamp(13px,2.9vw,17px);color:#4d3f52;max-width:22ch}
@@ -118,6 +122,11 @@ section{padding:clamp(38px,7vw,68px) 0;scroll-margin-top:78px}
   font-size:13.5px;font-family:inherit;color:var(--ink);min-width:0}
 .fbar input{max-width:140px}
 .fbar .n{margin-left:auto;font-size:13px;color:var(--soft)}
+
+/* ---------- videos ---------- */
+#watch{padding-top:0}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,20px);margin-top:26px;max-width:720px}
+.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#1c0f22;display:block}
 
 /* ---------- xmas band ---------- */
 .band{background:var(--violet);color:#fff;position:relative;overflow:hidden}
