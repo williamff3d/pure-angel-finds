@@ -23,7 +23,7 @@ var SW = {
 "NEW":"MPYA",
 "My cart":"Kikapu changu","View my cart":"Tazama kikapu","Your cart is empty":"Kikapu chako ni tupu","Subtotal":"Jumla ya nguo","Delivery":"Usafirishaji","Total":"Jumla kuu",
 "Where do we deliver?":"Tunakupelekea wapi?","Choose your region":"Chagua mkoa wako","Fee to be confirmed by Angel":"Gharama itathibitishwa na Angel","Your name":"Jina lako",
-"Delivery fees are paid by the customer. The price shown is an estimate: Angel confirms the exact fee on WhatsApp before you pay. Outside Dar es Salaam we send by bus.":"Gharama za usafirishaji hulipwa na mteja. Angel atakuthibitishia gharama kamili kwenye WhatsApp kabla ya kulipa. Nje ya Dar es Salaam tunatuma kwa basi.",
+"Delivery fees are paid by the customer. The price shown is an estimate: Angel confirms the exact fee on WhatsApp before you pay. Outside Dar es Salaam we send by bus.":"Gharama za usafirishaji hulipwa na mteja. Bei inayoonyeshwa ni kadirio tu: Angel atakuthibitishia gharama kamili kwenye WhatsApp kabla ya kulipa. Nje ya Dar es Salaam tunatuma kwa basi.",
 "Send my cart on WhatsApp":"Tuma kikapu kwenye WhatsApp","Remove":"Ondoa","Delivery available all over Tanzania":"Tunafikisha Tanzania nzima","Delivery all over Tanzania":"Tunafikisha Tanzania nzima","Other region":"Mkoa mwingine","Continue shopping":"Endelea kuchagua","to be confirmed":"itathibitishwa",
 "📦 Delivery all over Tanzania":"📦 Tunafikisha Tanzania nzima","Delivery possible all over Tanzania":"Usafirishaji unawezekana Tanzania nzima","Region":"Mkoa","Name":"Jina",
 "🎄 Christmas is coming — <b>new pieces every week</b> · Delivery all over Tanzania":"🎄 Krismasi inakaribia — <b>nguo mpya kila wiki</b> · Tunafikisha Tanzania nzima",
