@@ -448,3 +448,17 @@ html{scroll-padding-top:120px}
 #cReg{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.cex{font-size:12px;color:var(--soft);margin:6px 0 0}
 @media(max-width:560px){.propage .hd .brand .t{display:none}}
 .propage .hd .wa{background:var(--green)}.propage #pro{padding-top:40px}
+
+/* album / polaroid stack */
+.pphotos{display:none}
+.pphotos.on{display:block;position:relative;height:340px;margin-top:26px}
+.pol{position:absolute;margin:0;background:#fff;padding:9px 9px 30px;box-shadow:0 8px 20px rgba(0,0,0,.28);transition:transform .25s,z-index .25s;width:46%}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pol:hover{transform:rotate(0) scale(1.08)!important;z-index:20}
+.pol.p0{left:0;top:6px;transform:rotate(-7deg);z-index:1}
+.pol.p1{left:27%;top:0;transform:rotate(4deg);z-index:2}
+.pol.p2{right:0;top:14px;transform:rotate(-3deg);z-index:3}
+.pol.p3{left:6%;top:150px;transform:rotate(5deg);z-index:4}
+.pol.p4{left:34%;top:160px;transform:rotate(-5deg);z-index:5}
+.pol.p5{right:2%;top:150px;transform:rotate(6deg);z-index:6}
+@media(max-width:899px){.pphotos.on{height:380px}.pol{width:44%}}

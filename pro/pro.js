@@ -72,7 +72,7 @@ document.getElementById("pSend").addEventListener("click",function(){
   window.open(wa((sw?"Habari Pure Angel Finds! Naomba bei za jumla.":"Hi Pure Angel Finds! I would like wholesale prices.")
     +(n?"\n"+(sw?"Jina: ":"Name: ")+n:"")+(t?"\n"+(sw?"Biashara: ":"Business: ")+t:"")+(q?"\n"+(sw?"Vipande: ":"Pieces: ")+q:"")+(nd?"\n"+(sw?"Mahitaji: ":"Needs: ")+nd:"")),"_blank","noopener");
 });
-var box=document.getElementById("pPhotos");
-[1,2,3].forEach(function(n){ var im=new Image(); im.alt=""; im.onload=function(){ box.appendChild(im); }; im.src="../img/pro"+n+".webp"; });
+var box=document.getElementById("pPhotos"), got=0;
+[1,2,3,4,5,6].forEach(function(n){ var im=new Image(); im.alt=""; im.onload=function(){ var f=document.createElement("figure"); f.className="pol p"+(got++%6); f.appendChild(im); box.appendChild(f); box.classList.add("on"); }; im.src="../img/pro"+n+".webp"; });
 applyLang();
 })();
