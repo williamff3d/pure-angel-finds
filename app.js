@@ -15,6 +15,65 @@ var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
 var no3 = function(n){ return "#" + String(n==null?0:n).padStart(3,"0"); };
 var money = function(n){ return Number(n||0).toLocaleString("en-US"); };
+
+/* ---------- language (EN / SW) ---------- */
+var LANG = "en";
+try{ LANG = localStorage.getItem("paf_lang") || ((navigator.language||"").toLowerCase().indexOf("sw")===0 ? "sw" : "en"); }catch(e){}
+var SW = {
+"🎄 Christmas is coming — <b>new pieces every week</b> · Delivery in Dar es Salaam":"🎄 Krismasi inakaribia — <b>nguo mpya kila wiki</b> · Tunafikisha Dar es Salaam",
+"Shop all":"Nguo zote","Christmas":"Krismasi","Videos":"Video","Join us":"Jiunge nasi",
+"Dressed for<br>the <em>season</em>":"Wavishe kwa<br>msimu wa <em>sikukuu</em>",
+"Carefully chosen preloved pieces. One of each — when it is gone, it is gone.":"Nguo za watoto zilizochaguliwa kwa makini. Kipande kimoja tu — kikiisha, kimeisha.",
+"Shop the collection →":"Tazama mkusanyiko →",
+"👗 <b>One of each piece</b>":"👗 <b>Kipande kimoja kimoja</b>",
+"📦 <b>Delivery</b> in Dar es Salaam":"📦 <b>Tunafikisha</b> Dar es Salaam",
+"💬 Order on <b>WhatsApp</b>":"💬 Agiza kupitia <b>WhatsApp</b>",
+"🎂 <b>Birthday gift</b> for every child":"🎂 <b>Zawadi ya siku ya kuzaliwa</b> kwa kila mtoto",
+"Find their size in two taps":"Pata saizi yao kwa mibonyezo miwili",
+"Who are we dressing?":"Tunamvisha nani?","Girls":"Wasichana","Boys":"Wavulana",
+"All ages":"Umri wote","0 – 2 y":"Miaka 0 – 2","2 – 5 y":"Miaka 2 – 5","5 – 8 y":"Miaka 5 – 8","8 y +":"Miaka 8+",
+"Everything in store":"Kila kitu dukani","The collection":"Mkusanyiko","All sizes":"Saizi zote","All types":"Aina zote",
+"Christmas 2026":"Krismasi 2026","Something special<br>under the tree":"Kitu maalum<br>chini ya mti",
+"Party dresses, smart shirts and little sets — ready for the holidays. Tell us the age, we will put a few pieces aside.":"Magauni ya sherehe, mashati maridadi na seti ndogo — tayari kwa sikukuu. Tuambie umri, tutakutunzia vipande vichache.",
+"Ask for Christmas pieces":"Omba nguo za Krismasi",
+"A little look inside":"Mtazame kidogo ndani","See the pieces in motion":"Tazama nguo kwenye video",
+"For our families":"Kwa familia zetu","Join us, and we will<br>remember their size":"Jiunge nasi, nasi<br>tutakumbuka saizi yao",
+"Tell us your children's ages once. Every time something arrives in their size, you hear about it first — before it goes on the website.":"Tuambie umri wa watoto wako mara moja. Kila kitu kikifika kwa saizi yao, unajua kwanza — kabla hakijawekwa kwenye tovuti.",
+"🎂 <b>The birthday gift.</b> We note every child's birthday. On their first order after it, you get <b>−10%</b>.":"🎂 <b>Zawadi ya siku ya kuzaliwa.</b> Tunaandika siku ya kuzaliwa ya kila mtoto. Kwenye oda yao ya kwanza baada ya hapo, unapata <b>punguzo la 10%</b>.",
+"Your name":"Jina lako","Your WhatsApp number":"Namba yako ya WhatsApp","+ Add another child":"+ Ongeza mtoto mwingine","Send on WhatsApp":"Tuma kwa WhatsApp",
+"This opens WhatsApp with your details ready — you send it yourself. We only use it to tell you about pieces in your children's sizes.":"Hii inafungua WhatsApp ikiwa na taarifa zako tayari — unatuma mwenyewe. Tunazitumia tu kukuambia kuhusu nguo za saizi za watoto wako.",
+"Carefully chosen preloved clothes for girls and boys in Dar es Salaam. One of each piece.":"Nguo za watoto za mtumba zilizochaguliwa kwa makini, wasichana na wavulana, Dar es Salaam. Kipande kimoja kimoja.",
+"Shop":"Duka","Contact":"Mawasiliano","All pieces":"Nguo zote","By age":"Kwa umri",
+"Delivery available":"Tunafikisha mahali ulipo","Girls &amp; Boys · 0–14 years":"Wasichana na Wavulana · Miaka 0–14","Send order":"Tuma oda",
+/* dynamic */
+"IN YOUR ORDER":"KATIKA ODA YAKO","Nothing in this size yet":"Hakuna nguo ya saizi hii bado",
+"New pieces arrive every week — message us and we will look out for it.":"Nguo mpya zinafika kila wiki — tutumie ujumbe, tutakutafutia.",
+"Could not load the shop":"Imeshindwa kupakia duka","Please check your connection and reload the page.":"Tafadhali angalia mtandao wako kisha pakia ukurasa upya.",
+"Size":"Saizi","Type":"Aina","For":"Kwa","Stock":"Akiba","One piece only":"Kipande kimoja tu",
+"Remove from my order":"Ondoa kwenye oda yangu","Add to my order":"Ongeza kwenye oda yangu","Order on WhatsApp":"Agiza kwa WhatsApp",
+"We confirm on WhatsApp that the piece is still available.":"Tunathibitisha kwenye WhatsApp kama kipande bado kipo.",
+"Removed from your order":"Imeondolewa kwenye oda yako","Added to your order":"Imeongezwa kwenye oda yako",
+"Child":"Mtoto","First name":"Jina la kwanza","Girl or boy":"Msichana au mvulana","Girl":"Msichana","Boy":"Mvulana","Unisex":"Wote","Date of birth":"Tarehe ya kuzaliwa",
+"5 children maximum":"Watoto 5 tu kwa kiwango cha juu","Please write your name":"Tafadhali andika jina lako","Please write your WhatsApp number":"Tafadhali andika namba yako ya WhatsApp","Please add at least one child":"Tafadhali ongeza angalau mtoto mmoja",
+"piece":"kipande","pieces":"vipande","for girls":"kwa wasichana","for boys":"kwa wavulana",
+"Top / T-shirt":"Fulana / Juu","Shorts":"Kaptula","Dress":"Gauni","Pants / Jeans":"Suruali / Jinzi","Leggings":"Legi","Skirt":"Sketi","Jacket":"Koti"
+};
+var tr = function(s){ return LANG === "sw" && SW[s] ? SW[s] : s; };
+var sizeLbl = function(s){
+  if (LANG !== "sw" || !s) return s;
+  var m = /^(\d+)-(\d+)([my])$/.exec(s); if (!m) return s;
+  return (m[3] === "m" ? "miezi " : "miaka ") + m[1] + "-" + m[2];
+};
+function applyLang(){
+  document.documentElement.lang = LANG;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function(el){
+    if (el._en == null) el._en = el.innerHTML.trim();
+    el.innerHTML = tr(el._en);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#langBtn [data-l]"), function(b){
+    b.classList.toggle("on", b.dataset.l === LANG); });
+  var q = $("#fQ"); if (q) q.placeholder = "#012";
+}
 var wa = function(text){ return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text); };
 var title = function(i){ return (i.desc && i.desc.length > 2) ? i.desc : i.cat; };
 
@@ -32,10 +91,10 @@ function cardHTML(i){
   return '<button class="it" data-id="' + i.id + '">'
     + '<span class="im"><img loading="lazy" src="img/p/' + i.id + '.webp" alt="' + esc(title(i)) + '" width="210" height="210">'
     + '<span class="ref">' + no3(i.no) + '</span>'
-    + (inB ? '<span class="chk">IN YOUR ORDER</span>' : '')
+    + (inB ? '<span class="chk">' + tr("IN YOUR ORDER") + '</span>' : '')
     + '</span>'
     + '<span class="nm">' + esc(title(i)) + '</span>'
-    + '<span class="sz">' + esc(i.size) + ' · ' + esc(i.cat) + '</span>'
+    + '<span class="sz">' + esc(sizeLbl(i.size)) + ' · ' + esc(tr(i.cat)) + '</span>'
     + '<span class="pr">' + money(i.price) + ' <span>TSh</span></span>'
     + '</button>';
 }
@@ -64,16 +123,16 @@ function paintPick(){
   var ab = document.querySelectorAll("#aSel [data-pa]");
   Array.prototype.forEach.call(ab, function(b){ b.setAttribute("aria-pressed", b.dataset.pa === filt.age ? "true" : "false"); });
   var n = visible().length;
-  var who = filt.g === "Girl" ? " for girls" : filt.g === "Boy" ? " for boys" : "";
+  var who = filt.g === "Girl" ? " " + tr("for girls") : filt.g === "Boy" ? " " + tr("for boys") : "";
   var def = AGES.filter(function(a){ return a.key === filt.age; })[0];
-  $("#pickCount").textContent = n + " piece" + (n===1?"":"s") + who + (def ? " · " + def.label : "");
+  $("#pickCount").textContent = n + " " + tr(n===1?"piece":"pieces") + who + (def ? " · " + tr(def.label) : "");
 }
 function render(){
   var list = visible();
-  $("#count").textContent = list.length ? list.length + " pieces" : "";
+  $("#count").textContent = list.length ? list.length + " " + tr("pieces") : "";
   $("#grid").innerHTML = list.length
     ? list.map(cardHTML).join("")
-    : '<div class="empty"><b>Nothing in this size yet</b>New pieces arrive every week — message us and we will look out for it.</div>';
+    : '<div class="empty"><b>' + tr("Nothing in this size yet") + '</b>' + tr("New pieces arrive every week — message us and we will look out for it.") + '</div>';
 }
 
 function slides(){
@@ -106,17 +165,17 @@ function openItem(id){
     + '<h3 class="pnm">' + esc(title(i)) + '</h3>'
     + '<div class="ppr">' + money(i.price) + ' <span>TSh</span></div>'
     + '<dl class="pmeta">'
-    + '<div><dt>Size</dt><dd>' + esc(i.size) + '</dd></div>'
-    + '<div><dt>Type</dt><dd>' + esc(i.cat) + '</dd></div>'
-    + '<div><dt>For</dt><dd>' + esc(i.g) + '</dd></div>'
-    + '<div><dt>Stock</dt><dd>One piece only</dd></div>'
+    + '<div><dt>' + tr("Size") + '</dt><dd>' + esc(sizeLbl(i.size)) + '</dd></div>'
+    + '<div><dt>' + tr("Type") + '</dt><dd>' + esc(tr(i.cat)) + '</dd></div>'
+    + '<div><dt>' + tr("For") + '</dt><dd>' + esc(tr(i.g)) + '</dd></div>'
+    + '<div><dt>' + tr("Stock") + '</dt><dd>' + tr("One piece only") + '</dd></div>'
     + '</dl>'
     + '<button class="btn ' + (inB ? 'rm' : 'add') + '" data-tog="' + i.id + '">'
-    + (inB ? 'Remove from my order' : 'Add to my order') + '</button>'
-    + '<a class="btn wa" href="' + wa("Hi Pure Angel Finds! I would like to order " + no3(i.no) + " — " + title(i) + " — " + i.size + " — " + money(i.price) + " TSh. Is it still available?") + '" target="_blank" rel="noopener">'
+    + tr(inB ? 'Remove from my order' : 'Add to my order') + '</button>'
+    + '<a class="btn wa" href="' + (LANG==="sw" ? wa("Habari Pure Angel Finds! Ningependa kuagiza " + no3(i.no) + " — " + title(i) + " — " + sizeLbl(i.size) + " — " + money(i.price) + " TSh. Bado ipo?") : wa("Hi Pure Angel Finds! I would like to order " + no3(i.no) + " — " + title(i) + " — " + i.size + " — " + money(i.price) + " TSh. Is it still available?")) + '" target="_blank" rel="noopener">'
     + '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M24 4C13 4 4 13 4 24c0 3.5.9 6.8 2.6 9.8L4 44l10.5-2.5c2.9 1.6 6.1 2.5 9.5 2.5 11 0 20-9 20-20S35 4 24 4zm11.5 25.6c-.5 1.4-2.8 2.7-3.9 2.8-1 .1-2.3.2-3.7-.2-.8-.3-1.9-.6-3.3-1.2-5.8-2.5-9.6-8.3-9.9-8.7-.3-.4-2.4-3.2-2.4-6.1s1.5-4.3 2-4.9c.5-.6 1.1-.7 1.5-.7h1.1c.3 0 .8-.1 1.3 1 .5 1.2 1.7 4.1 1.8 4.4.1.3.2.6 0 1-.2.4-.3.6-.6.9l-.9 1c-.3.3-.6.6-.3 1.2.3.6 1.5 2.5 3.2 4 2.2 1.9 4 2.5 4.6 2.8.6.3.9.2 1.2-.1.3-.4 1.4-1.7 1.8-2.2.4-.6.8-.5 1.3-.3.5.2 3.4 1.6 3.9 1.9.6.3 1 .4 1.1.7.2.2.2 1.3-.3 2.7z"/></svg>'
-    + 'Order on WhatsApp</a>'
-    + '<p class="note">We confirm on WhatsApp that the piece is still available.</p>'
+    + tr('Order on WhatsApp') + '</a>'
+    + '<p class="note">' + tr("We confirm on WhatsApp that the piece is still available.") + '</p>'
     + '</div></div>';
   $("#sheet").hidden = false;
   document.body.style.overflow = "hidden";
@@ -126,8 +185,8 @@ function closeSheet(){ $("#sheet").hidden = true; $("#sheet").innerHTML = ""; do
 /* ---------- basket ---------- */
 function toggle(id){
   var k = basket.indexOf(id);
-  if (k > -1){ basket.splice(k,1); toast("Removed from your order"); }
-  else { basket.push(id); toast("Added to your order"); }
+  if (k > -1){ basket.splice(k,1); toast(tr("Removed from your order")); }
+  else { basket.push(id); toast(tr("Added to your order")); }
   save(); paintBasket(); render();
 }
 function paintBasket(){
@@ -135,7 +194,7 @@ function paintBasket(){
   var chosen = ITEMS.filter(function(i){ return basket.indexOf(i.id) > -1; });
   var total = chosen.reduce(function(a,i){ return a + (i.price||0); }, 0);
   $("#bask").classList.toggle("on", chosen.length > 0);
-  $("#bCount").textContent = chosen.length + " piece" + (chosen.length>1?"s":"");
+  $("#bCount").textContent = chosen.length + " " + tr(chosen.length>1?"pieces":"piece");
   $("#bTotal").textContent = money(total) + " TSh";
 }
 function sendBasket(){
@@ -145,37 +204,38 @@ function sendBasket(){
   var lines = chosen.map(function(i){
     return no3(i.no) + " — " + title(i) + " — " + i.size + " — " + money(i.price) + " TSh";
   }).join("\n");
-  window.open(wa("Hi Pure Angel Finds! I would like to order:\n" + lines
-    + "\n\nTotal: " + money(total) + " TSh\nAre they still available?"), "_blank", "noopener");
+  window.open(wa(LANG==="sw"
+    ? "Habari Pure Angel Finds! Ningependa kuagiza:\n" + lines + "\n\nJumla: " + money(total) + " TSh\nBado zipo?"
+    : "Hi Pure Angel Finds! I would like to order:\n" + lines + "\n\nTotal: " + money(total) + " TSh\nAre they still available?"), "_blank", "noopener");
 }
 
 /* ---------- join ---------- */
 function kidRow(n){
   return '<div class="kid" data-kid>'
-    + '<div class="kh">Child ' + n + '<button type="button" data-delkid aria-label="Remove">×</button></div>'
-    + '<label>First name</label><input data-kname placeholder="Amina">'
+    + '<div class="kh">' + tr("Child") + ' ' + n + '<button type="button" data-delkid aria-label="Remove">×</button></div>'
+    + '<label>' + tr("First name") + '</label><input data-kname placeholder="Amina">'
     + '<div class="two">'
-    + '<div><label>Girl or boy</label><select data-kgender><option>Girl</option><option>Boy</option></select></div>'
-    + '<div><label>Date of birth</label><input data-kbirth type="date"></div>'
+    + '<div><label>' + tr("Girl or boy") + '</label><select data-kgender><option value="Girl">' + tr("Girl") + '</option><option value="Boy">' + tr("Boy") + '</option></select></div>'
+    + '<div><label>' + tr("Date of birth") + '</label><input data-kbirth type="date"></div>'
     + '</div></div>';
 }
 function renumber(){
   var rows = document.querySelectorAll("#kids [data-kid]");
   Array.prototype.forEach.call(rows, function(r,k){
-    r.querySelector(".kh").childNodes[0].nodeValue = "Child " + (k+1);
+    r.querySelector(".kh").childNodes[0].nodeValue = tr("Child") + " " + (k+1);
     r.querySelector("[data-delkid]").style.display = rows.length > 1 ? "" : "none";
   });
 }
 function addKid(){
-  if (document.querySelectorAll("#kids [data-kid]").length >= 5){ toast("5 children maximum"); return; }
+  if (document.querySelectorAll("#kids [data-kid]").length >= 5){ toast(tr("5 children maximum")); return; }
   $("#kids").insertAdjacentHTML("beforeend", kidRow(document.querySelectorAll("#kids [data-kid]").length + 1));
   renumber();
 }
 function submitJoin(e){
   e.preventDefault();
   var name = $("#jName").value.trim(), phone = $("#jPhone").value.trim();
-  if (!name){ $("#jName").focus(); toast("Please write your name"); return; }
-  if (phone.replace(/\D/g,"").length < 9){ $("#jPhone").focus(); toast("Please write your WhatsApp number"); return; }
+  if (!name){ $("#jName").focus(); toast(tr("Please write your name")); return; }
+  if (phone.replace(/\D/g,"").length < 9){ $("#jPhone").focus(); toast(tr("Please write your WhatsApp number")); return; }
   var kids = [];
   Array.prototype.forEach.call(document.querySelectorAll("#kids [data-kid]"), function(r){
     var kn = r.querySelector("[data-kname]").value.trim();
@@ -183,22 +243,39 @@ function submitJoin(e){
     var kb = r.querySelector("[data-kbirth]").value;
     if (kn || kb) kids.push("- " + (kn || "(no name)") + ", " + kg + (kb ? ", born " + kb : ""));
   });
-  if (!kids.length){ toast("Please add at least one child"); return; }
-  window.open(wa("Hi Pure Angel Finds! I want to join and hear about new pieces for my children.\n\n"
-    + "Name: " + name + "\nWhatsApp: " + phone + "\n\nMy children:\n" + kids.join("\n")
-    + "\n\nPlease tell me when something arrives in their size. Asante!"), "_blank", "noopener");
+  if (!kids.length){ toast(tr("Please add at least one child")); return; }
+  window.open(wa(LANG==="sw"
+    ? "Habari Pure Angel Finds! Nataka kujiunga ili nipate habari za nguo mpya za watoto wangu.\n\nJina: " + name + "\nWhatsApp: " + phone + "\n\nWatoto wangu:\n" + kids.join("\n") + "\n\nTafadhali niambie kitu kikifika kwa saizi yao. Asante!"
+    : "Hi Pure Angel Finds! I want to join and hear about new pieces for my children.\n\n" + "Name: " + name + "\nWhatsApp: " + phone + "\n\nMy children:\n" + kids.join("\n") + "\n\nPlease tell me when something arrives in their size. Asante!"), "_blank", "noopener");
 }
 
 /* ---------- boot ---------- */
+function switchLang(){
+  applyLang();
+  var fs=$("#fSize"), fc=$("#fCat"), vs=fs.value, vc=fc.value;
+  Array.prototype.forEach.call(fs.options, function(o){ if(o.value) o.textContent = sizeLbl(o.value); });
+  Array.prototype.forEach.call(fc.options, function(o){ if(o.value) o.textContent = tr(o.value); });
+  Array.prototype.forEach.call(document.querySelectorAll("#kids [data-kid]"), function(r){
+    var lb = r.querySelectorAll("label"); lb[0].textContent = tr("First name"); lb[1].textContent = tr("Girl or boy"); lb[2].textContent = tr("Date of birth");
+    var o = r.querySelectorAll("[data-kgender] option"); o[0].textContent = tr("Girl"); o[1].textContent = tr("Boy");
+  });
+  waLinks(); renumber(); paintPick(); render(); paintBasket();
+  if (!$("#sheet").hidden){ var id = $("#sheet").querySelector("[data-tog]"); if (id) openItem(id.dataset.tog); }
+}
 function fillSelects(){
   var sizes = SIZE_ORDER.filter(function(s){ return ITEMS.some(function(i){ return i.size === s; }); });
   ITEMS.forEach(function(i){ if (i.size && sizes.indexOf(i.size) === -1) sizes.push(i.size); });
   var cats = []; ITEMS.forEach(function(i){ if (i.cat && cats.indexOf(i.cat) === -1) cats.push(i.cat); });
   cats.sort();
-  $("#fSize").insertAdjacentHTML("beforeend", sizes.map(function(s){ return '<option>' + esc(s) + '</option>'; }).join(""));
-  $("#fCat").insertAdjacentHTML("beforeend", cats.map(function(c){ return '<option>' + esc(c) + '</option>'; }).join(""));
+  $("#fSize").insertAdjacentHTML("beforeend", sizes.map(function(s){ return '<option value="' + esc(s) + '">' + esc(sizeLbl(s)) + '</option>'; }).join(""));
+  $("#fCat").insertAdjacentHTML("beforeend", cats.map(function(c){ return '<option value="' + esc(c) + '">' + esc(tr(c)) + '</option>'; }).join(""));
 }
 
+function waLinks(){
+  var hello = wa(LANG==="sw" ? "Habari Pure Angel Finds! Nimeona duka lenu mtandaoni." : "Hi Pure Angel Finds! I saw your shop online.");
+  $("#topWa").href = hello; $("#fWa").href = hello;
+  $("#xmasWa").href = wa(LANG==="sw" ? "Habari Pure Angel Finds! Natafuta nguo za Krismasi. Mtoto wangu ana miaka ..." : "Hi Pure Angel Finds! I am looking for Christmas pieces. My child is ... years old.");
+}
 function wire(){
   $("#gSel").addEventListener("click", function(e){
     var b = e.target.closest("[data-pg]"); if (!b) return;
@@ -234,15 +311,14 @@ function wire(){
     var d = e.target.closest("[data-delkid]"); if (!d) return;
     d.closest("[data-kid]").remove(); renumber();
   });
-  var hello = wa("Hi Pure Angel Finds! I saw your shop online.");
-  $("#topWa").href = hello; $("#fWa").href = hello;
-  $("#xmasWa").href = wa("Hi Pure Angel Finds! I am looking for Christmas pieces. My child is ... years old.");
+  $("#langBtn").addEventListener("click", function(){ LANG = LANG === "en" ? "sw" : "en"; try{ localStorage.setItem("paf_lang", LANG); }catch(e){} switchLang(); });
+  waLinks();
 }
 
 fetch("data.json?v=" + Date.now()).then(function(r){ return r.json(); }).then(function(d){
   ITEMS = d.items || [];
   basket = load();
-  fillSelects(); wire(); addKid();
+  applyLang(); fillSelects(); wire(); addKid();
   paintPick(); render(); paintBasket(); slides();
 }).catch(function(){
   $("#grid").innerHTML = '<div class="empty"><b>Could not load the shop</b>Please check your connection and reload the page.</div>';

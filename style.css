@@ -299,3 +299,7 @@ h2.ttl em,.hero h1 em,.band h2 em{font-style:italic;font-weight:600}
 footer{background:var(--green2)}
 .bask{background:var(--red)}
 .btn.wa,.addkid{border-color:var(--red)}
+/* language toggle */
+.hd .lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:99px;overflow:hidden;margin-right:2px;flex:none}
+.hd .lang b{font-size:12px;font-weight:700;letter-spacing:.6px;padding:7px 11px;color:rgba(255,255,255,.8);line-height:1}
+.hd .lang b.on{background:#fff;color:var(--red2)}
