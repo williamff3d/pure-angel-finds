@@ -462,3 +462,13 @@ html{scroll-padding-top:120px}
 .pol.p4{left:34%;top:160px;transform:rotate(-5deg);z-index:5}
 .pol.p5{right:2%;top:150px;transform:rotate(6deg);z-index:6}
 @media(max-width:899px){.pphotos.on{height:380px}.pol{width:44%}}
+
+/* album v2 : cadres arrondis, 3 photos */
+.proside{padding-top:44px}
+.pphotos.on{height:400px;margin-top:34px}
+.pol{padding:8px 8px 8px;border-radius:20px;width:50%}
+.pol img{aspect-ratio:3/4;border-radius:14px}
+.pol.p0{left:0;top:10px;transform:rotate(-6deg)}
+.pol.p1{left:25%;top:0;transform:rotate(3deg)}
+.pol.p2{right:0;top:22px;transform:rotate(-2deg)}
+@media(max-width:899px){.proside{padding-top:10px}.pphotos.on{height:430px}.pol{width:54%}.pol.p1{left:23%}}
