@@ -27,9 +27,9 @@
       <span class="t">Pure <i>Angel</i> Finds</span>
     </a>
     <nav>
-      <a href="#new">New in</a>
       <a href="#shop">Shop all</a>
       <a href="#christmas">Christmas</a>
+      <a href="#watch">Videos</a>
       <a href="#join">Join us</a>
     </nav>
     <a class="wa" id="topWa" href="#" target="_blank" rel="noopener">
@@ -40,16 +40,22 @@
 </header>
 
 <div id="top" class="hero">
-  <picture>
-    <source media="(max-width:600px)" srcset="img/hero-tall.webp">
-    <img src="img/hero-wide.webp" alt="Children wearing preloved clothes from Pure Angel Finds" width="1800" height="840" fetchpriority="high">
-  </picture>
-  <div class="cap"><div class="box"><div class="in">
-    <div class="kick">Nguo za watoto za mtumba</div>
-    <h1>Dressed for<br>the season</h1>
-    <p>Carefully chosen preloved pieces. One of each — when it is gone, it is gone.</p>
-    <a class="cta" href="#shop">Shop the collection →</a>
-  </div></div></div>
+  <div class="hgrid">
+    <div class="htx">
+      <div class="kick">Nguo za watoto za mtumba</div>
+      <h1>Dressed for<br>the season</h1>
+      <p>Carefully chosen preloved pieces. One of each — when it is gone, it is gone.</p>
+      <a class="cta" href="#shop">Shop the collection →</a>
+    </div>
+    <div class="hslides" id="heroSlides" aria-hidden="true">
+      <img src="img/slide1.webp" alt="" class="on" fetchpriority="high">
+      <img src="img/slide2.webp" alt="" loading="lazy">
+      <img src="img/slide3.webp" alt="" loading="lazy">
+      <img src="img/slide4.webp" alt="" loading="lazy">
+      <img src="img/slide5.webp" alt="" loading="lazy">
+      <div class="hdots" id="heroDots"></div>
+    </div>
+  </div>
 </div>
 
 <div class="strip">
@@ -69,16 +75,23 @@
   </div>
 </section>
 
-<section id="new" style="padding-top:0">
+<section id="shop">
   <div class="wrap">
-    <div class="sect-h">
-      <div>
-        <div class="eyebrow">Just arrived</div>
-        <h2 class="ttl">New this week</h2>
+    <div class="eyebrow">Everything in store</div>
+    <h2 class="ttl">The collection</h2>
+    <div class="fbar">
+      <div class="seg" id="segG">
+        <button data-g="" aria-pressed="true">All</button>
+        <button data-g="Girl" aria-pressed="false">Girls</button>
+        <button data-g="Boy" aria-pressed="false">Boys</button>
       </div>
-      <a class="more" href="#shop">See everything</a>
+      <select id="fSize"><option value="">All sizes</option></select>
+      <select id="fCat"><option value="">All types</option></select>
+      <input id="fQ" type="search" inputmode="search" placeholder="#012">
+      <span class="agenote" id="ageNote" hidden></span>
+      <span class="n" id="count"></span>
     </div>
-    <div class="rail" id="rail"></div>
+    <div class="grid" id="grid"></div>
   </div>
 </section>
 
@@ -101,26 +114,6 @@
       <video controls playsinline preload="none" poster="img/promo-poster.webp" src="vid/promo.mp4" aria-label="Pure Angel Finds — shop film"></video>
       <video controls playsinline preload="none" poster="img/defile-poster.webp" src="vid/defile.mp4" aria-label="Pure Angel Finds — new pieces"></video>
     </div>
-  </div>
-</section>
-
-<section id="shop">
-  <div class="wrap">
-    <div class="eyebrow">Everything in store</div>
-    <h2 class="ttl">The collection</h2>
-    <div class="fbar">
-      <div class="seg" id="segG">
-        <button data-g="" aria-pressed="true">All</button>
-        <button data-g="Girl" aria-pressed="false">Girls</button>
-        <button data-g="Boy" aria-pressed="false">Boys</button>
-      </div>
-      <select id="fSize"><option value="">All sizes</option></select>
-      <select id="fCat"><option value="">All types</option></select>
-      <input id="fQ" type="search" inputmode="search" placeholder="#012">
-      <span class="agenote" id="ageNote" hidden></span>
-      <span class="n" id="count"></span>
-    </div>
-    <div class="grid" id="grid"></div>
   </div>
 </section>
 
@@ -171,7 +164,7 @@
     </div>
     <div>
       <h4>Shop</h4>
-      <ul><li><a href="#new">New this week</a></li><li><a href="#shop">All pieces</a></li><li><a href="#christmas">Christmas</a></li><li><a href="#ages">By age</a></li></ul>
+      <ul><li><a href="#watch">Videos</a></li><li><a href="#shop">All pieces</a></li><li><a href="#christmas">Christmas</a></li><li><a href="#ages">By age</a></li></ul>
     </div>
     <div>
       <h4>Contact</h4>

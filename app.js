@@ -73,21 +73,29 @@ function render(){
     : '<div class="empty"><b>Nothing in this size yet</b>New pieces arrive every week — message us and we will look out for it.</div>';
 }
 
-function renderRail(){
-  $("#rail").innerHTML = ITEMS.slice(0,12).map(cardHTML).join("");
-}
-
 function renderAges(){
+  var TILE = { baby:"tile-baby", small:"tile-little", big:"tile-big" };
   $("#ageTiles").innerHTML = AGES.map(function(a){
     var pool = ITEMS.filter(function(i){ return a.sizes.indexOf(i.size) > -1; });
-    if (!pool.length) return "";
-    var pref = pool.filter(function(i){ return /dress/i.test(i.cat); });
-    var pic = (pref[0] || pool[0]);
     return '<a href="#shop" data-age="' + a.key + '">'
-      + '<span class="im"><img loading="lazy" src="img/p/' + pic.id + '.webp" alt="' + esc(a.label) + '" width="440" height="440"></span>'
+      + '<span class="im"><img loading="lazy" src="img/' + TILE[a.key] + '.webp" alt="' + esc(a.label) + '" width="660" height="880"></span>'
       + '<span class="lab"><b>' + a.label + '</b><span>' + a.sub + ' · ' + pool.length + ' pieces</span></span>'
       + '</a>';
   }).join("");
+}
+
+function slides(){
+  var box = $("#heroSlides"); if (!box) return;
+  var imgs = box.querySelectorAll("img");
+  var dots = $("#heroDots");
+  dots.innerHTML = Array.prototype.map.call(imgs, function(){ return "<i></i>"; }).join("");
+  var ds = dots.querySelectorAll("i"); ds[0].classList.add("on");
+  var k = 0;
+  setInterval(function(){
+    imgs[k].classList.remove("on"); ds[k].classList.remove("on");
+    k = (k + 1) % imgs.length;
+    imgs[k].classList.add("on"); ds[k].classList.add("on");
+  }, 4200);
 }
 
 /* ---------- detail ---------- */
@@ -125,7 +133,7 @@ function toggle(id){
   var k = basket.indexOf(id);
   if (k > -1){ basket.splice(k,1); toast("Removed from your order"); }
   else { basket.push(id); toast("Added to your order"); }
-  save(); paintBasket(); render(); renderRail();
+  save(); paintBasket(); render();
 }
 function paintBasket(){
   basket = basket.filter(function(id){ return ITEMS.some(function(i){ return i.id === id; }); });
@@ -243,7 +251,7 @@ fetch("data.json?v=" + Date.now()).then(function(r){ return r.json(); }).then(fu
   ITEMS = d.items || [];
   basket = load();
   fillSelects(); wire(); addKid();
-  renderAges(); renderRail(); render(); paintBasket();
+  renderAges(); render(); paintBasket(); slides();
 }).catch(function(){
   $("#grid").innerHTML = '<div class="empty"><b>Could not load the shop</b>Please check your connection and reload the page.</div>';
   wire();
