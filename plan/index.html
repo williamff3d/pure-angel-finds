@@ -1,0 +1,117 @@
+<!doctype html><html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#6a0f8a"><title>Mpango wa Angel</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f1;--fg:#251a2b;--mut:#6c5d73;--card:#ffffff;--line:#eadbd0;--vio:#6a0f8a;--pink:#e0148c;--yel:#ffd400;--red:#b3122c;--grn:#0f5b3a;--soft:#f6ecf7;--onvio:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#190f1f;--fg:#f6ecf4;--mut:#bba9c4;--card:#241830;--line:#3b2c48;--vio:#c77be0;--pink:#ff6fbd;--yel:#ffd400;--red:#ff8097;--grn:#6fd0a0;--soft:#2c1c38;--onvio:#190f1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#190f1f;--fg:#f6ecf4;--mut:#bba9c4;--card:#241830;--line:#3b2c48;--vio:#c77be0;--pink:#ff6fbd;--yel:#ffd400;--red:#ff8097;--grn:#6fd0a0;--soft:#2c1c38;--onvio:#190f1f;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "DM Sans",system-ui,sans-serif;padding-block:0 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font:700 18px Fraunces,Georgia,serif;color:var(--vio)}.brand i{color:var(--pink)}
+.lang{display:inline-flex;background:var(--soft);border:2px solid var(--vio);border-radius:99px;padding:3px;gap:3px}
+.lang button{font:700 14px "DM Sans",sans-serif;border:0;background:transparent;color:var(--vio);padding:8px 14px;border-radius:99px;cursor:pointer}
+.lang button.on{background:var(--vio);color:var(--onvio)}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:10px}.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--vio));border-radius:9px;transition:width .4s}
+.cnt{font-size:13px;color:var(--mut);margin-top:4px;font-weight:700}
+h1{font:700 clamp(28px,6vw,40px)/1.08 Fraunces,Georgia,serif;margin:6px 0 10px;letter-spacing:-.6px;text-wrap:balance}h1 em{color:var(--pink)}
+.lead{color:var(--mut);margin:0 0 6px;max-width:60ch}
+.alert{background:var(--soft);border-left:5px solid var(--yel);border-radius:8px;padding:12px 14px;margin:16px 0 8px;font-weight:500}
+h2{font:700 22px Fraunces,Georgia,serif;margin:30px 0 4px;color:var(--vio)}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;margin:0 0 12px}
+.step.done{opacity:.62}
+.sh{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--vio);color:var(--onvio);font-weight:700;display:flex;align-items:center;justify-content:center}
+.step h3{margin:0;font-size:18px;line-height:1.25}
+.why{margin:2px 0 0;color:var(--mut);font-size:14px}
+.how{margin:10px 0 0;padding-left:20px}.how li{margin:3px 0}
+.tpl{margin:10px 0 0;background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.tpl small{display:block;font-weight:700;color:var(--vio);margin-bottom:4px}
+.btn{font:700 14px "DM Sans",sans-serif;border:2px solid var(--vio);background:transparent;color:var(--vio);padding:8px 14px;border-radius:99px;cursor:pointer;margin-top:8px}
+.btn.ok{background:var(--grn);border-color:var(--grn);color:#fff}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;cursor:pointer;color:var(--grn)}
+.chk input{width:24px;height:24px;accent-color:var(--grn)}
+.rules{display:grid;gap:10px;margin:8px 0}.rule{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.rule b{color:var(--pink)}
+.score{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.score label{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.score input{width:84px;font:700 16px "DM Sans",sans-serif;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);text-align:right}
+.foot{margin-top:30px;color:var(--mut);font-size:14px}
+</style></head><body>
+<main>
+<div class="top"><div class="row"><div class="brand">Pure <i>Angel</i> Finds</div><div class="lang" id="lang"><button data-l="sw">Kiswahili</button><button data-l="en">English</button></div></div>
+<div class="bar"><b id="pb"></b></div><div class="cnt" id="cnt"></div></div>
+<h1 id="h1"></h1><p class="lead" id="lead"></p><div class="alert" id="alert"></div>
+<div id="steps"></div>
+<h2 id="rh"></h2><div class="rules" id="rules"></div>
+<h2 id="sh"></h2><p class="sub" id="ssub"></p><div class="score" id="score"></div>
+<p class="foot" id="foot"></p>
+</main>
+<script>
+var SITE="https://pure-angel-finds.vercel.app";
+var T={
+sw:{h1:'Mpango wa <em>hatua kwa hatua</em> wa kuuza zaidi',lead:'Hatua rahisi, moja baada ya nyingine. Anza na zile za bure. Weka alama ukimaliza kila hatua.',alert:'🎄 Krismasi inakaribia. Hatua 1 hadi 5 ndizo muhimu zaidi. Zifanye wiki hii.',cnt:function(a,b){return 'Umemaliza '+a+' kati ya '+b},done:'Nimemaliza',copy:'Nakili ujumbe',copied:'Imenakiliwa ✓',tpl:'Ujumbe wa kutuma',rh:'Sheria 4 za dhahabu',sh:'Alama za kila wiki',ssub:'Andika namba hizi kila Jumapili. Zitakuambia kinachofanya kazi.',foot:'Mpango huu umetayarishwa na William kwa ajili ya Angel. Una swali? Mwandikie.',
+sc:['Oda za wiki hii','Wateja wapya wiki hii','Watu waliouliza bei (ujumbe)']},
+en:{h1:'A <em>step-by-step</em> plan to sell more',lead:'Simple steps, one after the other. Start with the free ones. Tick each step when it is done.',alert:'🎄 Christmas is coming. Steps 1 to 5 matter most. Do them this week.',cnt:function(a,b){return a+' of '+b+' done'},done:'Done',copy:'Copy message',copied:'Copied ✓',tpl:'Message to send',rh:'4 golden rules',sh:'Weekly numbers',ssub:'Write these numbers every Sunday. They will tell you what works.',foot:'This plan was prepared by William for Angel. Any question? Message him.',
+sc:['Orders this week','New clients this week','People who asked a price (messages)']}};
+var S=[
+{g:'w1',t:{sw:'Tuma link kwa wateja wako wote',en:'Send the link to all your clients'},w:{sw:'Hawa ndio watu wanaokuamini tayari. Ni bure na ni haraka.',en:'These people already trust you. It is free and fast.'},h:{sw:['Fungua WhatsApp, chagua kila mteja ulionaye','Tuma ujumbe hapa chini (badilisha jina)','Waombe waitume kwa marafiki na akina mama wengine'],en:['Open WhatsApp and pick every client you have','Send the message below (change the name)','Ask them to forward it to friends and other mums']},
+ m:{sw:'Habari [jina]! 💜 Pure Angel Finds sasa iko mtandaoni: '+SITE+' — ona nguo zote za watoto mahali pamoja na uagize kwa kubonyeza mara moja kwenye WhatsApp. Kipande kimoja kimoja, usichelewe! Tafadhali washirikishe marafiki zako 🎄',en:'Hello [name]! 💜 Pure Angel Finds is now online: '+SITE+' — see all our kids\' clothes in one place and order in one tap on WhatsApp. One of each piece, so don\'t wait! Please share with your friends 🎄'}},
+{g:'w1',t:{sw:'Tengeneza Broadcast list na weka Status kila siku',en:'Make a broadcast list and post a Status every day'},w:{sw:'Kila mteja ataona bidhaa mpya bila wewe kuandika mmoja mmoja.',en:'Every client sees your new items without you writing to each one.'},h:{sw:['WhatsApp → Chats mpya → Broadcast list, weka wateja wote','Kila ukipata bidhaa mpya, tuma picha moja na ujumbe huu','Weka picha hiyo hiyo kwenye Status yako kila siku'],en:['WhatsApp → New chat → Broadcast list, add all your clients','Each time you have a new item, send one photo with this message','Put the same photo in your Status every day']},
+ m:{sw:'Mpya leo 🎄 [bidhaa] · Saizi [saizi] · [bei] TSh · Kipande kimoja tu! Agiza: '+SITE,en:'New today 🎄 [item] · Size [size] · [price] TSh · One piece only! Order: '+SITE}},
+{g:'w1',t:{sw:'Weka link kila mahali',en:'Put the link everywhere'},w:{sw:'Mtu akikuona popote, aweze kufika dukani kwa kubonyeza mara moja.',en:'Wherever someone finds you, they can reach the shop in one tap.'},h:{sw:['Instagram bio: weka '+SITE,'Ukurasa wa Facebook: weka link kwenye maelezo','WhatsApp Business: weka link kwenye wasifu','Mpe kila mteja kadi ya biashara pamoja na oda yake'],en:['Instagram bio: add '+SITE,'Facebook page: add the link in the description','WhatsApp Business: add the link in your profile','Give every client a business card with their order']}},
+{g:'w1',t:{sw:'Ingia kwenye vikundi vya akina mama Dar es Salaam (Facebook)',en:'Join Dar es Salaam mums groups on Facebook'},w:{sw:'Hapo kuna wateja wapya wanaotafuta nguo za watoto. Ni bure.',en:'New customers are looking for kids\' clothes there. It is free.'},h:{sw:['Tafuta vikundi 5: "Mama na mtoto Dar es Salaam", "Mama wa Dar", n.k.','Soma sheria za kikundi kwanza (vingine vinakataza matangazo)','Posti bidhaa moja kwa siku na picha nzuri, bei, saizi na link','Jibu kila anayeuliza haraka'],en:['Find 5 groups: "Mama na mtoto Dar es Salaam", "Mama wa Dar", etc.','Read each group\'s rules first (some ban adverts)','Post one item a day with a nice photo, price, size and link','Answer everyone who asks, fast']},
+ m:{sw:'Habari akina mama 👋 Nguo za watoto za mtumba katika hali nzuri, tunafikisha Dar es Salaam. [bidhaa], saizi [saizi], [bei] TSh. Duka zima: '+SITE+' · Niandikie WhatsApp +255 740 131 394',en:'Hello mums 👋 Preloved kids\' clothes in great condition, delivery in Dar es Salaam. [item], size [size], [price] TSh. Full shop: '+SITE+' · Message me on WhatsApp +255 740 131 394'}},
+{g:'w1',t:{sw:'Jibu ndani ya dakika 15 na uweke wazi malipo na usafirishaji',en:'Reply within 15 minutes and make payment and delivery clear'},w:{sw:'Mteja mpya hununua kwa mtu anayemwamini. Kujibu haraka kunajenga imani.',en:'A new customer buys from someone she trusts. A fast reply builds trust.'},h:{sw:['Jibu kwa "Karibu!" na uthibitishe kwamba kipande bado kipo','Mwambie namna ya kulipa (M-Pesa, Airtel Money, Mixx) na bei ya boda','Tuma kwa William: namba zako za malipo na bei ya usafirishaji, aziweke kwenye tovuti'],en:['Reply with "Karibu!" and confirm the piece is still there','Tell her how to pay (M-Pesa, Airtel Money, Mixx) and the boda price','Send William: your payment numbers and delivery prices, so he puts them on the website']}},
+{g:'w2',t:{sw:'Tengeneza seti za Krismasi (zawadi)',en:'Make Christmas gift sets'},w:{sw:'Mama hupenda kununua tenga ya kuvaa mara moja. Bei ya seti huwa kubwa kuliko kipande kimoja.',en:'Mums love an outfit that is ready to wear. A set sells for more than one piece.'},h:{sw:['Chagua seti 5: juu + kaptura, au gauni + kiatu','Piga picha ya seti nzima pamoja','Posti: "Zawadi ya Krismasi kwa mtoto wako 🎁"'],en:['Pick 5 sets: top + shorts, or dress + accessories','Photograph the whole set together','Post: "A Christmas gift for your child 🎁"']}},
+{g:'w2',t:{sw:'Tangaza tarehe ya mwisho ya oda kabla ya Krismasi',en:'Announce a last-order date before Christmas'},w:{sw:'Tarehe ya mwisho huwafanya watu waamue haraka.',en:'A deadline makes people decide faster.'},h:{sw:['Chagua tarehe (kwa mfano 20 Desemba) ili uwafikishie kabla ya Krismasi','Iweke kwenye Status, Facebook na Instagram','Mwambie William, ataiweka kwenye tovuti kama kaunta ya siku'],en:['Choose a date (for example 20 December) so you deliver before Christmas','Put it in your Status, Facebook and Instagram','Tell William, he will add a countdown to the website']}},
+{g:'w2',t:{sw:'Wazawadie akina mama maarufu mavazi 5',en:'Gift outfits to 5 well-known mums'},w:{sw:'Pendekezo la mtu wanayemjua lina nguvu kuliko tangazo lolote. Gharama ni mavazi machache tu.',en:'A recommendation from someone they know beats any advert. It costs only a few outfits.'},h:{sw:['Tafuta akina mama 5 wa Dar es Salaam wenye ukurasa wa Instagram wenye maoni halisi','Wasiliana nao kwa ujumbe huu','Wapelekee vazi la Krismasi, waombe wapige picha na wakutaje @pure_angelfinds'],en:['Find 5 Dar es Salaam mums on Instagram with real comments','Contact them with the message below','Bring them a Christmas outfit, ask for a photo and a tag @pure_angelfinds']},
+ m:{sw:'Habari [jina]! Napenda ukurasa wako 💜 Mimi ni mmiliki wa Pure Angel Finds, nguo za watoto za mtumba. Ningependa kumzawadia mtoto wako vazi la Krismasi, bila malipo. Ukilipenda, unaweza kushiriki picha na kutaja @pure_angelfinds? Asante!',en:'Hello [name]! I love your page 💜 I run Pure Angel Finds, preloved kids\' clothes. I would like to gift your child a Christmas outfit, free. If you like it, could you share a photo and tag @pure_angelfinds? Thank you!'}},
+{g:'w2',t:{sw:'Kusanya jumbe 5 za wateja walioridhika',en:'Collect 5 messages from happy clients'},w:{sw:'Watu wapya wanataka kuona kwamba wengine wamenunua na wameridhika.',en:'New people want to see that others bought and were happy.'},h:{sw:['Waombe wateja watakaoridhika waandike maoni mafupi','Omba ruhusa kuonyesha ujumbe wao','Piga picha ya skrini (screenshot) na umtumie William, ataiweka kwenye tovuti'],en:['Ask happy clients to write a short comment','Ask permission to show their message','Take a screenshot and send it to William, he will put it on the website']}},
+{g:'w3',t:{sw:'Omba kila mteja amlete rafiki mmoja',en:'Ask every client to bring one friend'},w:{sw:'Mteja anayemleta rafiki ni wa thamani zaidi ya tangazo.',en:'A client who brings a friend is worth more than an advert.'},h:{sw:['Kila oda, andika: "Ukimleta rafiki, mnapata zawadi ndogo"','Mpe zawadi ndogo (kwa mfano kipande cha Tsh 2,000) baada ya rafiki kununua'],en:['With every order write: "Bring a friend, you both get a small gift"','Give a small gift (for example a 2,000 TSh item) after the friend buys']}},
+{g:'w3',t:{sw:'Jaribu tangazo moja la Facebook (hiari, mwisho)',en:'Test one Facebook ad (optional, last)'},w:{sw:'Fanya hivi TU baada ya hatua 1 hadi 5, na kama unajibu ujumbe haraka.',en:'Do this ONLY after steps 1 to 5, and if you answer messages fast.'},h:{sw:['Tangazo la aina "ujumbe wa WhatsApp", Dar es Salaam tu, akina mama miaka 22 hadi 45','Bajeti ndogo unayokubali kupoteza, kwa siku 5 hadi 7','Hesabu: nimetumia kiasi gani, wangapi wameandika, wangapi wamenunua?','Kama mteja mmoja mpya anagharimu zaidi ya faida ya oda, simamisha','Mwombe rafiki anayefanya matangazo akusaidie kuweka'],en:['An ad of type "messages on WhatsApp", Dar es Salaam only, mums aged 22 to 45','A small budget you can afford to lose, for 5 to 7 days','Count: how much spent, how many wrote to me, how many bought?','If one new client costs more than the profit on the order, stop','Ask a friend who runs ads to help you set it up']}}
+];
+var G={w1:{sw:['Wiki hii: bure','Hatua 5 za kwanza. Hazigharimu pesa.'],en:['This week: free','The first 5 steps. They cost no money.']},w2:{sw:['Kabla ya Krismasi','Zinakuza mauzo ya Desemba.'],en:['Before Christmas','They grow your December sales.']},w3:{sw:['Baada ya Krismasi','Zinajenga biashara ya kudumu.'],en:['After Christmas','They build a lasting business.']}};
+var RU={sw:[['Kipande kimoja kimoja.','Sema hivyo kila mara. Kikiisha, kimeisha. Hiyo inawaharakisha wateja.'],['Picha nzuri, mwanga wa mchana.','Tumia picha za AI kwanza, picha halisi pia. Zote ziwe angavu.'],['Jibu haraka.','Ndani ya dakika 15 wakati wa mchana. Hiyo peke yake inaongeza mauzo.'],['Weka bei na saizi kila mara.','Mteja asilazimike kuuliza. Anayeuliza sana mara nyingi hanunui.']],
+en:[['One of each piece.','Say it every time. When it is gone, it is gone. It makes clients decide faster.'],['Good photos, daylight.','Use the AI pictures first, the real photo too. Keep them bright.'],['Reply fast.','Within 15 minutes during the day. That alone raises your sales.'],['Always show price and size.','Clients should not have to ask. Someone who asks too much often does not buy.']]};
+var L='sw',K='paf_plan_v1',st={};
+try{L=localStorage.getItem(K+'_l')||'sw';st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function sv(){try{localStorage.setItem(K,JSON.stringify(st));localStorage.setItem(K+'_l',L)}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(){
+ var t=T[L];document.documentElement.lang=L;
+ document.getElementById('h1').innerHTML=t.h1;document.getElementById('lead').textContent=t.lead;document.getElementById('alert').textContent=t.alert;
+ var h='',gi='',n=0;
+ S.forEach(function(s,i){
+  if(s.g!==gi){gi=s.g;h+='<h2>'+G[gi][L][0]+'</h2><p class="sub">'+G[gi][L][1]+'</p>'}
+  n++;var d=st['s'+i];
+  h+='<div class="step'+(d?' done':'')+'"><div class="sh"><div class="num">'+n+'</div><div><h3>'+esc(s.t[L])+'</h3><p class="why">'+esc(s.w[L])+'</p></div></div><ul class="how">'+s.h[L].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
+  +(s.m?'<div class="tpl"><small>'+t.tpl+'</small>'+esc(s.m[L])+'</div><button class="btn" data-c="'+i+'">'+t.copy+'</button>':'')
+  +'<label class="chk"><input type="checkbox" data-k="'+i+'"'+(d?' checked':'')+'> '+t.done+'</label></div>';
+ });
+ document.getElementById('steps').innerHTML=h;
+ document.getElementById('rh').textContent=t.rh;
+ document.getElementById('rules').innerHTML=RU[L].map(function(r){return '<div class="rule"><b>'+esc(r[0])+'</b> '+esc(r[1])+'</div>'}).join('');
+ document.getElementById('sh').textContent=t.sh;document.getElementById('ssub').textContent=t.ssub;
+ document.getElementById('score').innerHTML=t.sc.map(function(x,i){return '<label>'+esc(x)+'<input type="number" min="0" inputmode="numeric" data-n="'+i+'" value="'+(st['n'+i]||'')+'"></label>'}).join('');
+ document.getElementById('foot').textContent=t.foot;
+ var a=S.filter(function(s,i){return st['s'+i]}).length;
+ document.getElementById('pb').style.width=Math.round(a/S.length*100)+'%';document.getElementById('cnt').textContent=t.cnt(a,S.length);
+ Array.prototype.forEach.call(document.querySelectorAll('#lang button'),function(b){b.classList.toggle('on',b.dataset.l===L)});
+}
+document.addEventListener('click',function(e){
+ var l=e.target.closest('#lang button');if(l){L=l.dataset.l;sv();render();return}
+ var c=e.target.closest('[data-c]');if(c){var txt=S[c.dataset.c].m[L];var ok=function(){c.textContent=T[L].copied;c.classList.add('ok');setTimeout(function(){c.textContent=T[L].copy;c.classList.remove('ok')},1800)};
+  try{navigator.clipboard.writeText(txt).then(ok,function(){sel(c)})}catch(x){sel(c)}}
+});
+function sel(c){var tp=c.previousElementSibling,r=document.createRange();r.selectNodeContents(tp);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+document.addEventListener('change',function(e){
+ if(e.target.dataset.k!==undefined){st['s'+e.target.dataset.k]=e.target.checked;sv();render()}
+});
+document.addEventListener('input',function(e){if(e.target.dataset.n!==undefined){st['n'+e.target.dataset.n]=e.target.value;sv()}});
+render();
+</script>
+</body></html>
