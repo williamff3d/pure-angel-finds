@@ -20,6 +20,7 @@ var money = function(n){ return Number(n||0).toLocaleString("en-US"); };
 var LANG = "sw";
 try{ LANG = localStorage.getItem("paf_lang") || "sw"; }catch(e){}
 var SW = {
+"NEW":"MPYA",
 "🎄 Christmas is coming — <b>new pieces every week</b> · Delivery in Dar es Salaam":"🎄 Krismasi inakaribia — <b>nguo mpya kila wiki</b> · Tunafikisha Dar es Salaam",
 "Shop all":"Nguo zote","Christmas":"Krismasi","Videos":"Video","Join us":"Jiunge nasi",
 "Dressed for<br>the <em>season</em>":"Wavishe kwa<br>msimu wa <em>sikukuu</em>",
@@ -88,11 +89,17 @@ function toast(msg){
 /* ---------- cards ---------- */
 var AI={};
 function cardSrc(i){ return (AI[i.id] ? 'img/a/' : 'img/p/') + i.id + '.webp'; }
+var NEWDAYS=7, DEMO=/[?&]new=demo/.test(location.search);
+function isNew(i){
+  if (DEMO) return i.no % 5 === 0;
+  var t = Date.parse(i.at); return t && (Date.now() - t) < NEWDAYS*864e5;
+}
 function cardHTML(i){
   var inB = basket.indexOf(i.id) > -1;
   return '<button class="it" data-id="' + i.id + '">'
     + '<span class="im' + (AI[i.id] ? ' ai' : '') + '"><img loading="lazy" src="' + cardSrc(i) + '" alt="' + esc(title(i)) + '" width="210" height="210">'
     + '<span class="ref">' + no3(i.no) + '</span>'
+    + (isNew(i) ? '<span class="nw"><b>' + tr("NEW") + '</b><i>✨</i></span>' : '')
     + (inB ? '<span class="chk">' + tr("IN YOUR ORDER") + '</span>' : '')
     + '</span>'
     + '<span class="nm">' + esc(title(i)) + '</span>'
