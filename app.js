@@ -33,7 +33,7 @@ var SW = {
 "📦 Large quantities, sorted by size":"📦 Kwa wingi, zimepangwa kwa saizi","👧👦 Girls, boys, babies up to 14 years":"👧👦 Wasichana, wavulana, watoto wachanga hadi miaka 14","🚚 Delivery all over Tanzania":"🚚 Tunafikisha Tanzania nzima","💬 Wholesale prices on request on WhatsApp":"💬 Bei za jumla kwa ombi kupitia WhatsApp",
 "Type of business":"Aina ya biashara","Shop / boutique":"Duka / boutique","Market stall / reseller":"Kibanda sokoni / muuzaji","School / nursery":"Shule / kituo cha watoto","Association / NGO":"Shirika / NGO","Other":"Nyingine","How many pieces?":"Vipande vingapi?","Ask for wholesale prices":"Omba bei za jumla",
 "Your name":"Jina lako","Sizes / girls or boys (optional)":"Saizi / wasichana au wavulana (si lazima)","🎄 Our Christmas picks":"🎄 Chaguo zetu za Krismasi",
-"Town or region":"Mji au mkoa","Exact address or landmark":"Anwani kamili au alama ya karibu","Your details":"Taarifa zako","Last name":"Jina la ukoo","Phone number":"Namba ya simu","Minimum order: 3 pieces":"Kiwango cha chini cha oda: vipande 3","Add":"Ongeza","more pieces":"vipande zaidi","more piece":"kipande zaidi","Minimum order reached":"Umefikia kiwango cha chini cha oda","My cart":"Kikapu changu","View my cart":"Tazama kikapu","Your cart is empty":"Kikapu chako ni tupu","Subtotal":"Jumla ya nguo","Delivery":"Usafirishaji","Total":"Jumla kuu",
+"Town or region":"Mji au mkoa","Exact address or landmark":"Anwani kamili au alama ya karibu","Your details":"Taarifa zako","Last name":"Jina la ukoo","Phone number":"Namba ya simu","Minimum order: 3 pieces":"Kiwango cha chini cha oda: vipande 3","Add":"Ongeza","more pieces":"vipande zaidi","more piece":"kipande zaidi","Minimum order reached":"Umefikia kiwango cha chini cha oda","Child (optional)":"Mtoto (si unataka)","Child first name":"Jina la kwanza la mtoto","My cart":"Kikapu changu","View my cart":"Tazama kikapu","Your cart is empty":"Kikapu chako ni tupu","Subtotal":"Jumla ya nguo","Delivery":"Usafirishaji","Total":"Jumla kuu",
 "Where do we deliver?":"Tunakupelekea wapi?","Choose your region":"Chagua mkoa wako","Fee to be confirmed by Angel":"Gharama itathibitishwa na Angel","Your name":"Jina lako",
 "Delivery fees are paid by the customer. The price shown is an estimate: Angel confirms the exact fee on WhatsApp before you pay. Outside Dar es Salaam we send by bus.":"Gharama za usafirishaji hulipwa na mteja. Bei inayoonyeshwa ni kadirio tu: Angel atakuthibitishia gharama kamili kwenye WhatsApp kabla ya kulipa. Nje ya Dar es Salaam tunatuma kwa basi.",
 "Send my cart on WhatsApp":"Tuma kikapu kwenye WhatsApp","Remove":"Ondoa","Delivery available all over Tanzania":"Tunafikisha Tanzania nzima","Delivery all over Tanzania":"Tunafikisha Tanzania nzima","Other region":"Mkoa mwingine","Continue shopping":"Endelea kuchagua","to be confirmed":"itathibitishwa",
@@ -254,8 +254,9 @@ function sendBasket(){
 /* ---------- cart ---------- */
 var REGIONS=["Dar es Salaam","Zanzibar","Arusha","Mwanza","Dodoma","Mbeya","Morogoro","Tanga","Moshi (Kilimanjaro)","Other region"];
 var FEES={"Dar es Salaam":5000,"Morogoro":4000,"Dodoma":6000,"Tanga":6000,"Arusha":8000,"Moshi (Kilimanjaro)":8000,"Mbeya":8000,"Mwanza":10000,"Zanzibar":10000}; /* ESTIMATES — Angel confirms real bus/boda price */ /* e.g. {"Dar es Salaam":5000,"Arusha":8000} — empty = Angel confirms the fee */
-var cartRegion="", cartName="", cartLast="", cartPhone="", cartAddr="";
-try{ cartRegion=localStorage.getItem("paf_region")||""; cartName=localStorage.getItem("paf_name")||""; cartLast=localStorage.getItem("paf_last")||""; cartPhone=localStorage.getItem("paf_phone")||""; cartAddr=localStorage.getItem("paf_addr")||""; }catch(e){}
+var ORDER_URL="";
+var cartRegion="", cartName="", cartLast="", cartPhone="", cartAddr="", cartKid="", cartKg="Girl", cartKb="";
+try{ cartRegion=localStorage.getItem("paf_region")||""; cartName=localStorage.getItem("paf_name")||""; cartLast=localStorage.getItem("paf_last")||""; cartPhone=localStorage.getItem("paf_phone")||""; cartAddr=localStorage.getItem("paf_addr")||""; cartKid=localStorage.getItem("paf_kid")||""; cartKg=localStorage.getItem("paf_kg")||"Girl"; cartKb=localStorage.getItem("paf_kb")||""; }catch(e){}
 var MINPCS=3;
 function chosenItems(){ return ITEMS.filter(function(i){ return basket.indexOf(i.id) > -1; }); }
 function feeOf(){
@@ -281,7 +282,10 @@ function openCart(){
     +'<p class="cn">'+tr("Delivery fees are paid by the customer. The price shown is an estimate: Angel confirms the exact fee on WhatsApp before you pay. Outside Dar es Salaam we send by bus.")+'</p></div>'
     +'<div class="ccus"><div class="cdh">👤 '+tr("Your details")+'</div>'
     +'<div class="c2"><input id="cName" type="text" autocomplete="given-name" placeholder="'+tr("First name")+'" value="'+esc(cartName)+'"><input id="cLast" type="text" autocomplete="family-name" placeholder="'+tr("Last name")+'" value="'+esc(cartLast)+'"></div>'
-    +'<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="'+tr("Phone number")+' (+255…)" value="'+esc(cartPhone)+'"></div>'
+    +'<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="'+tr("Phone number")+' (+255…)" value="'+esc(cartPhone)+'">'
+    +'<div class="cdh ck">👶 '+tr("Child (optional)")+'</div>'
+    +'<input id="cKid" type="text" placeholder="'+tr("Child first name")+'" value="'+esc(cartKid)+'">'
+    +'<div class="c2"><select id="cKg"><option value="Girl"'+(cartKg==="Girl"?' selected':'')+'>'+tr("Girl")+'</option><option value="Boy"'+(cartKg==="Boy"?' selected':'')+'>'+tr("Boy")+'</option></select><input id="cKb" type="date" title="'+tr("Date of birth")+'" value="'+esc(cartKb)+'"></div></div>'
     +'<div class="ctot"><div><span>'+tr("Subtotal")+'</span><b>'+money(sub)+' TSh</b></div>'
     +'<div><span>'+tr("Delivery")+'</span><b id="cFee">'+(fee!=null?'≈ '+money(fee)+' TSh':tr("Fee to be confirmed by Angel"))+'</b></div>'
     +'<div class="cg"><span>'+tr("Total")+'</span><b id="cTot">'+(fee!=null?'≈ ':'')+money(sub+(fee||0))+' TSh'+(fee==null?' +':'')+'</b></div></div>'
@@ -307,7 +311,11 @@ function sendCart(){
    +"\n"+(sw?"Simu: ":"Phone: ")+(cartPhone||"-")
    +"\n"+(sw?"Eneo: ":"Town: ")+(cartRegion||"-")
    +"\n"+(sw?"Anwani kamili: ":"Exact address: ")+(cartAddr||"-")
+   +(cartKid||cartKb?"\n"+(sw?"Mtoto: ":"Child: ")+(cartKid||"-")+" ("+(cartKg==="Boy"?(sw?"Mvulana":"Boy"):(sw?"Msichana":"Girl"))+")"+(cartKb?" — "+cartKb:""):"")
    +"\n\n"+(sw?"Bado zipo?":"Are they still available?");
+  try{ if(ORDER_URL){ fetch(ORDER_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({
+    ids:ch.map(function(i){return i.id;}), items:lines, subtotal:sub, fee:fee, first:cartName, last:cartLast, phone:cartPhone, town:cartRegion, address:cartAddr,
+    child:cartKid, childGender:cartKg, childBirth:cartKb, lang:LANG, hp:""})}); } }catch(x){}
   window.open(wa(msg),"_blank","noopener");
 }
 
@@ -427,8 +435,8 @@ function wire(){
       var ch=chosenItems(), sub=ch.reduce(function(a,i){return a+(i.price||0);},0), fee=feeOf();
       $("#cFee").textContent = fee!=null ? "≈ "+money(fee)+" TSh" : tr("Fee to be confirmed by Angel");
       $("#cTot").textContent = (fee!=null?"≈ ":"")+money(sub+(fee||0))+" TSh"+(fee==null?" +":""); }
-    var K={cName:["cartName","paf_name"],cLast:["cartLast","paf_last"],cPhone:["cartPhone","paf_phone"],cAddr:["cartAddr","paf_addr"]}[e.target.id];
-    if(K){ var v=e.target.value; if(K[0]==="cartName")cartName=v; else if(K[0]==="cartLast")cartLast=v; else if(K[0]==="cartPhone")cartPhone=v; else cartAddr=v; try{localStorage.setItem(K[1],v);}catch(x){} var n=$("#cartSheet .ccus"); if(n&&cartName.trim()&&cartPhone.trim()) n.classList.remove("need"); } });
+    var K={cName:["cartName","paf_name"],cLast:["cartLast","paf_last"],cPhone:["cartPhone","paf_phone"],cAddr:["cartAddr","paf_addr"],cKid:["cartKid","paf_kid"],cKg:["cartKg","paf_kg"],cKb:["cartKb","paf_kb"]}[e.target.id];
+    if(K){ var v=e.target.value; if(K[0]==="cartName")cartName=v; else if(K[0]==="cartLast")cartLast=v; else if(K[0]==="cartPhone")cartPhone=v; else if(K[0]==="cartKid")cartKid=v; else if(K[0]==="cartKg")cartKg=v; else if(K[0]==="cartKb")cartKb=v; else cartAddr=v; try{localStorage.setItem(K[1],v);}catch(x){} var n=$("#cartSheet .ccus"); if(n&&cartName.trim()&&cartPhone.trim()) n.classList.remove("need"); } });
   $("#addKid").addEventListener("click", addKid);
   $("#joinForm").addEventListener("submit", submitJoin);
   $("#kids").addEventListener("click", function(e){

@@ -519,3 +519,4 @@ html{scroll-padding-top:120px}
 .cmin.shake{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .btn.wa.dis{opacity:.45}
 .note.min{font-weight:700;color:#7a5200}
+.ccus .ck{margin-top:14px}.ccus select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;margin-top:8px;box-sizing:border-box}
