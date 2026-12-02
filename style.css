@@ -444,3 +444,5 @@ html{scroll-padding-top:120px}
 .pidea p{margin:0;opacity:.92;font-size:14.5px}
 .pphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .pphotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+
+#cReg{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.cex{font-size:12px;color:var(--soft);margin:6px 0 0}
