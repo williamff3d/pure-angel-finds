@@ -86,10 +86,12 @@ function toast(msg){
 }
 
 /* ---------- cards ---------- */
+var AI={};
+function cardSrc(i){ return (AI[i.id] ? 'img/a/' : 'img/p/') + i.id + '.webp'; }
 function cardHTML(i){
   var inB = basket.indexOf(i.id) > -1;
   return '<button class="it" data-id="' + i.id + '">'
-    + '<span class="im"><img loading="lazy" src="img/p/' + i.id + '.webp" alt="' + esc(title(i)) + '" width="210" height="210">'
+    + '<span class="im' + (AI[i.id] ? ' ai' : '') + '"><img loading="lazy" src="' + cardSrc(i) + '" alt="' + esc(title(i)) + '" width="210" height="210">'
     + '<span class="ref">' + no3(i.no) + '</span>'
     + (inB ? '<span class="chk">' + tr("IN YOUR ORDER") + '</span>' : '')
     + '</span>'
@@ -159,7 +161,8 @@ function openItem(id){
   var inB = basket.indexOf(id) > -1;
   $("#sheet").innerHTML = '<div class="panel" role="dialog" aria-label="' + no3(i.no) + '">'
     + '<button class="x" data-close aria-label="Close">×</button>'
-    + '<img class="big" src="img/p/' + i.id + '.webp" alt="' + esc(title(i)) + '" width="440" height="440">'
+    + '<img class="big' + (AI[i.id] ? ' ai' : '') + '" id="bigimg" src="' + cardSrc(i) + '" alt="' + esc(title(i)) + '" width="440" height="440">'
+    + (AI[id] ? '<div class="thumbs"><button class="on" data-src="img/a/' + id + '.webp" aria-label="Photo 1"><img src="img/a/' + id + '.webp" alt=""></button><button data-src="img/p/' + id + '.webp" aria-label="Photo 2"><img src="img/p/' + id + '.webp" alt=""></button></div>' : '')
     + '<div class="pbody">'
     + '<div class="pref">' + no3(i.no) + '</div>'
     + '<h3 class="pnm">' + esc(title(i)) + '</h3>'
@@ -299,6 +302,8 @@ function wire(){
     var c = e.target.closest(".it[data-id]"); if (c) openItem(c.dataset.id);
   });
   $("#sheet").addEventListener("click", function(e){
+    var tb = e.target.closest(".thumbs button");
+    if (tb) { var b = $("#bigimg"); b.src = tb.getAttribute("data-src"); b.classList.toggle("ai", tb.getAttribute("data-src").indexOf("img/a/") === 0); Array.prototype.forEach.call(tb.parentNode.children, function(x){ x.classList.toggle("on", x === tb); }); return; }
     if (e.target === this || e.target.closest("[data-close]")) { closeSheet(); return; }
     var t = e.target.closest("[data-tog]");
     if (t){ toggle(t.dataset.tog); openItem(t.dataset.tog); }
@@ -315,7 +320,7 @@ function wire(){
   waLinks();
 }
 
-fetch("data.json?v=" + Date.now()).then(function(r){ return r.json(); }).then(function(d){
+fetch("ai.json?v=" + Date.now()).then(function(r){ return r.json(); }).then(function(a){ a.forEach(function(k){ AI[k] = 1; }); }).catch(function(){}).then(function(){ return fetch("data.json?v=" + Date.now()); }).then(function(r){ return r.json(); }).then(function(d){
   ITEMS = d.items || [];
   basket = load();
   applyLang(); fillSelects(); wire(); addKid();
