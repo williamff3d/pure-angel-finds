@@ -254,7 +254,7 @@ function sendBasket(){
 /* ---------- cart ---------- */
 var REGIONS=["Dar es Salaam","Zanzibar","Arusha","Mwanza","Dodoma","Mbeya","Morogoro","Tanga","Moshi (Kilimanjaro)","Other region"];
 var FEES={"Dar es Salaam":5000,"Morogoro":4000,"Dodoma":6000,"Tanga":6000,"Arusha":8000,"Moshi (Kilimanjaro)":8000,"Mbeya":8000,"Mwanza":10000,"Zanzibar":10000}; /* ESTIMATES — Angel confirms real bus/boda price */ /* e.g. {"Dar es Salaam":5000,"Arusha":8000} — empty = Angel confirms the fee */
-var ORDER_URL="";
+var ORDER_URL="https://script.google.com/macros/s/AKfycbzLQwWVs67lmcoLwMZuoV1kEO1PRB5HeFRt9lbx60lzPO7tKU0NKep6do8whCknZMji/exec";
 var cartRegion="", cartName="", cartLast="", cartPhone="", cartAddr="", cartKid="", cartKg="Girl", cartKb="";
 try{ cartRegion=localStorage.getItem("paf_region")||""; cartName=localStorage.getItem("paf_name")||""; cartLast=localStorage.getItem("paf_last")||""; cartPhone=localStorage.getItem("paf_phone")||""; cartAddr=localStorage.getItem("paf_addr")||""; cartKid=localStorage.getItem("paf_kid")||""; cartKg=localStorage.getItem("paf_kg")||"Girl"; cartKb=localStorage.getItem("paf_kb")||""; }catch(e){}
 var MINPCS=3;
