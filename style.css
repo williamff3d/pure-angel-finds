@@ -472,3 +472,14 @@ html{scroll-padding-top:120px}
 .pol.p1{left:25%;top:0;transform:rotate(3deg)}
 .pol.p2{right:0;top:22px;transform:rotate(-2deg)}
 @media(max-width:899px){.proside{padding-top:10px}.pphotos.on{height:430px}.pol{width:54%}.pol.p1{left:23%}}
+
+/* v3 : titre+intro à gauche, encart violet remonté, 3 photos détachées */
+.prointro{margin:10px 0 0;max-width:none}.prointro.p2{margin:2px 0 16px}
+.proside{padding-top:0}
+.pphotos.on{height:330px;margin-top:28px}
+.pol{width:31%;padding:6px;border-radius:18px}
+.pol img{border-radius:13px}
+.pol.p0{left:0;top:14px;transform:rotate(-3deg)}
+.pol.p1{left:34.5%;top:0;transform:rotate(2deg)}
+.pol.p2{right:0;top:12px;transform:rotate(-2deg)}
+@media(max-width:899px){.pphotos.on{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pol{position:relative;width:auto;left:auto!important;right:auto!important;top:auto!important}}

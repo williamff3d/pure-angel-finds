@@ -3,6 +3,8 @@ var SW = {
 "NEW":"MPYA",
 "← Back to the shop":"← Rudi dukani",
 "Address or delivery place":"Anwani au mahali pa kupelekewa","Example: Dar es Salaam, Temeke · Mbeya · Arusha":"Mfano: Dar es Salaam, Temeke · Mbeya · Arusha",
+"You run a shop, a market stall, a school, a nursery or an association?":"Una duka, kibanda sokoni, shule, kituo cha watoto au shirika?",
+"Pure Angel Finds also sells preloved kidswear in large quantities, sorted by size and by girl or boy.":"Pure Angel Finds pia huuza nguo za watoto za mtumba kwa wingi, zimepangwa kwa saizi na wasichana au wavulana.",
 "You run a shop, a market stall, a school, a nursery or an association? Pure Angel Finds also sells preloved kidswear in large quantities, sorted by size and by girl or boy.":"Una duka, kibanda sokoni, shule, kituo cha watoto au shirika? Pure Angel Finds pia huuza nguo za watoto za mtumba kwa wingi, zimepangwa kwa saizi na wasichana au wavulana.",
 "✅ Sorted, washed, stain-free clothes":"✅ Nguo zimepangwa, zimefuliwa, hazina madoa","📉 Sliding prices: the more pieces, the lower the price":"📉 Bei hushuka: kadiri unavyochukua vipande vingi, ndivyo bei inavyopungua","📦 Minimum 50 pieces":"📦 Kiwango cha chini: vipande 50",
 "Starting my own business":"Naanzisha biashara yangu","💡 Ideal to start your own business":"💡 Bora kuanzisha biashara yako mwenyewe","Start your kids clothing business with little money":"Anzisha biashara ya nguo za watoto kwa mtaji mdogo",
