@@ -496,3 +496,11 @@ html{scroll-padding-top:120px}
 .pphotos.on .pol{position:relative;left:auto!important;right:auto!important;top:auto!important;width:auto}
 .pphotos.on .pol.p2{grid-column:1/-1;width:46%;justify-self:center}
 @media(max-width:899px){.pphotos.on{grid-template-columns:1fr;gap:20px}.pphotos.on .pol,.pphotos.on .pol.p2{width:90%;grid-column:auto}.pphotos.on .pol.p0{justify-self:start}.pphotos.on .pol.p1{justify-self:end}.pphotos.on .pol.p2{justify-self:start}}
+
+/* v6 : 3 photos côte à côte, texte décalé à gauche */
+@media(min-width:900px){
+.progrid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:34px}
+.pphotos.on{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.pphotos.on .pol.p2{grid-column:auto;width:auto;justify-self:stretch}
+.pphotos.on .pol{padding:5px}
+}
