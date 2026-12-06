@@ -520,3 +520,26 @@ html{scroll-padding-top:120px}
 .btn.wa.dis{opacity:.45}
 .note.min{font-weight:700;color:#7a5200}
 .ccus .ck{margin-top:14px}.ccus select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;margin-top:8px;box-sizing:border-box}
+
+/* =========== NORMAL THEME (from 15 Jan 2027, see theme.js) =========== */
+html.ph-ny,html.ph-normal{--red:#e0148c;--red2:#6a0f8a;--green:#6a0f8a;--green2:#2b0a3a;--cream:#FBF6F0;--sand:#F1E7DC;--rose:#e0148c;--violet:#6a0f8a;--gold:#E8B500;--line:#E6DAD0}
+html.ph-ny .xtree,html.ph-normal .xtree,
+html.ph-ny #christmas,html.ph-normal #christmas,
+html.ph-ny nav a[href="#christmas"],html.ph-normal nav a[href="#christmas"],
+html.ph-ny li:has(>a[href="#christmas"]),html.ph-normal li:has(>a[href="#christmas"]){display:none}
+html.ph-ny .announce,html.ph-normal .announce{background:#ffd400;color:#3d0654}
+html.ph-ny .announce b,html.ph-normal .announce b{color:var(--violet)}
+html.ph-ny .hd,html.ph-normal .hd{background:rgba(106,15,138,.96)}
+html.ph-ny .hd:after,html.ph-normal .hd:after{display:none}
+html.ph-ny .hd .brand .t i,html.ph-normal .hd .brand .t i{color:#ffd1e8}
+html.ph-ny .hd .wa,html.ph-normal .hd .wa{background:#25D366}
+html.ph-ny .hd .lang button.on,html.ph-normal .hd .lang button.on,
+html.ph-ny .hd .lang b.on,html.ph-normal .hd .lang b.on{color:var(--violet)}
+html.ph-ny .hero,html.ph-normal .hero{background:#1c0f22}
+html.ph-ny .hero:after,html.ph-normal .hero:after{background:linear-gradient(180deg,rgba(28,15,34,.15) 0%,rgba(28,15,34,0) 35%,rgba(28,15,34,.78) 100%)}
+html.ph-ny .hero .cta,html.ph-normal .hero .cta{box-shadow:0 8px 24px rgba(224,20,140,.4)}
+html.ph-ny .join,html.ph-normal .join{background:var(--sand)}
+html.ph-ny #pro,html.ph-normal #pro{background:#fff}
+html.ph-ny .gsel button,html.ph-normal .gsel button{box-shadow:0 6px 18px rgba(106,15,138,.12)}
+html.ph-ny .gsel button .ic,html.ph-normal .gsel button .ic{background:#f6e3f0}
+html.ph-normal #snow{display:none}

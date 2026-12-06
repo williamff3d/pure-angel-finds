@@ -20,6 +20,8 @@ var money = function(n){ return Number(n||0).toLocaleString("en-US"); };
 var LANG = "sw";
 try{ LANG = localStorage.getItem("paf_lang") || "sw"; }catch(e){}
 var SW = {
+"🎆 Happy New Year 2027 — <b>new pieces every week</b> · Delivery all over Tanzania":"🎆 Heri ya Mwaka Mpya 2027 — <b>nguo mpya kila wiki</b> · Tunafikisha Tanzania nzima",
+"New pieces every week · Delivery all over Tanzania":"Nguo mpya kila wiki · Tunafikisha Tanzania nzima",
 "NEW":"MPYA",
 "← Back to the shop":"← Rudi dukani",
 "Address or delivery place":"Anwani au mahali pa kupelekewa","Example: Dar es Salaam, Temeke · Mbeya · Arusha":"Mfano: Dar es Salaam, Temeke · Mbeya · Arusha",
@@ -82,6 +84,10 @@ var sizeLbl = function(s){
   var m = /^(\d+)-(\d+)([my])$/.exec(s); if (!m) return s;
   return (m[3] === "m" ? "miezi " : "miaka ") + m[1] + "-" + m[2];
 };
+var PHASE = document.documentElement.getAttribute("data-phase") || "xmas";
+(function(){ var a=document.querySelector(".announce"); if(!a) return;
+  if(PHASE==="ny") a.innerHTML="🎆 Happy New Year 2027 — <b>new pieces every week</b> · Delivery all over Tanzania";
+  else if(PHASE==="normal") a.innerHTML="New pieces every week · Delivery all over Tanzania"; })();
 function applyLang(){
   document.documentElement.lang = LANG;
   Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function(el){
@@ -460,7 +466,7 @@ fetch("ai.json?v=" + Date.now()).then(function(r){ return r.json(); }).then(func
 
 /* ---------- glitter (soft) ---------- */
 (function(){
-  var c=document.getElementById("snow"); if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c=document.getElementById("snow"); if(document.documentElement.getAttribute("data-phase")==="normal"||!c||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var x=c.getContext("2d"),W,H,P=[],N=innerWidth<700?34:62,K=["255,226,140","255,255,255","255,170,220","255,214,90"];
   function size(){W=c.width=innerWidth;H=c.height=innerHeight} size(); addEventListener("resize",size);
   function mk(i){return{x:Math.random()*W,y:Math.random()*H,r:1.4+Math.random()*3,p:Math.random()*6.3,s:.35+Math.random()*.8,vy:-(.05+Math.random()*.12),vx:(Math.random()-.5)*.1,k:K[i%K.length]}}
@@ -479,3 +485,21 @@ fetch("ai.json?v=" + Date.now()).then(function(r){ return r.json(); }).then(func
 /* pro photos: shown only if the files exist */
 (function(){ var box=document.getElementById("pPhotos"); if(!box) return;
   [1,2,3].forEach(function(n){ var im=new Image(); im.alt=""; im.loading="lazy"; im.onload=function(){ box.appendChild(im); }; im.src="img/pro"+n+".webp"; }); })();
+
+/* ---------- Happy New Year confetti (15-31 Jan, once per visitor) ---------- */
+(function(){
+  if(document.documentElement.getAttribute("data-phase")!=="ny"||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try{ if(localStorage.getItem("paf_ny27")) return; localStorage.setItem("paf_ny27","1"); }catch(e){}
+  var c=document.createElement("canvas"); c.setAttribute("aria-hidden","true");
+  c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70";
+  document.body.appendChild(c);
+  var x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,K=["#e0148c","#6a0f8a","#ffd400","#25D366","#ffffff","#ff7ac8"],P=[],t0=Date.now();
+  for(var i=0;i<(W<700?110:190);i++){var a=Math.random()*6.283,v=6+Math.random()*9;
+    P.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.38,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,w:5+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,k:K[i%K.length]});}
+  (function f(){
+    var e=Date.now()-t0; x.clearRect(0,0,W,H);
+    P.forEach(function(q){q.vx*=.985;q.vy=q.vy*.985+.22;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;
+      x.globalAlpha=Math.max(0,1-e/4200);x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.k;x.fillRect(-q.w/2,-q.h/2,q.w,q.h);x.restore();});
+    if(e<4200) requestAnimationFrame(f); else c.remove();
+  })();
+})();
