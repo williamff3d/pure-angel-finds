@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mkakati wa Wateja</title>
+<meta name="claude:search" content="Bilingual (Kiswahili and English) customer-finding strategy checklist for Pure Angel Finds, a kids' preloved clothing shop in Dar es Salaam. Sections for in-person selling, social media, customers without WhatsApp and a weekly routine, with tick boxes and a progress bar. Burgundy and gold, phone-first.">
+<meta name="robots" content="noindex,nofollow">
+
+<style>
+/* layout idea: burgundy header band, sticky progress, four colour-coded sections of tick cards */
+:root{--bg:#fbf4f6;--card:#fff;--fg:#2b1220;--mut:#78606c;--line:#ecd7de;--acc:#8a1538;--acc2:#f7dde5;--gold:#f2b01e;--ok:#1f8a4c;--okbg:#e2f3e9;--hd:system-ui,-apple-system,Trebuchet MS,sans-serif;--bd:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0e15;--card:#28171f;--fg:#f6e9ee;--mut:#c0a3b0;--line:#432733;--acc:#f08aa8;--acc2:#3a1d2a;--gold:#f2b01e;--ok:#6fd39a;--okbg:#1c3828;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a0e15;--card:#28171f;--fg:#f6e9ee;--mut:#c0a3b0;--line:#432733;--acc:#f08aa8;--acc2:#3a1d2a;--gold:#f2b01e;--ok:#6fd39a;--okbg:#1c3828;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--bd);padding-bottom:70px;-webkit-text-size-adjust:100%}
+h1,h2{font-family:var(--hd);text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.band{background:#6e0f2e;color:#fff;padding-block:22px 34px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:680px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--hd);font-weight:800;color:#f2b01e;font-size:1.05rem;letter-spacing:.02em}
+.lang{display:flex;border:1.5px solid #ffffff66;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#fff;font:600 .95rem var(--bd);padding:9px 16px;min-height:44px;cursor:pointer}
+.lang button.on{background:#f2b01e;color:#4a0a1f}
+.lang button:focus-visible,.t:focus-within .box,.rs:focus-visible{outline:3px solid #f2b01e;outline-offset:2px}
+.band h1{font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.08;font-weight:800;margin-top:22px}
+.band p{margin-top:12px;font-size:1.05rem;opacity:.95;max-width:34em}
+</style>
+<header class="band"><div class="in">
+ <div class="top"><div class="brand">Pure Angel Finds</div><div class="lang" role="group" aria-label="Lugha / Language"><button id="bsw" type="button">Kiswahili</button><button id="ben" type="button">English</button></div></div>
+ <h1 id="h1">Mkakati wa kupata wateja</h1><p id="sub"></p>
+</div></header>
+
+<style>
+main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:-20px auto 0;max-width:680px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 6px 18px #0002}
+.pt{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:99px;background:var(--acc2);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+.key{max-width:680px;margin:20px auto 0;background:var(--acc2);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px}
+.key b{display:block;font-family:var(--hd);font-size:1.15rem;margin-bottom:4px}
+.wrap{max-width:680px;margin:0 auto}
+.sec{margin-top:30px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:3px solid var(--sc);padding-bottom:6px;margin-bottom:12px}
+.sh h2{font-size:1.4rem;color:var(--sc)}
+.sh span{color:var(--mut);font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;min-width:0;position:relative}
+.t input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:0 0 30px;height:30px;border-radius:9px;border:2.5px solid var(--sc);display:grid;place-items:center;color:#fff;font-weight:800;margin-top:1px}
+.t input:checked+.box{background:var(--ok);border-color:var(--ok)}
+.t.done{background:var(--okbg)}
+.t.done b{opacity:.7;text-decoration:line-through}
+.tx{min-width:0}.tx b{display:block;font-weight:700}.tx small{display:block;color:var(--mut);font-size:.93rem;margin-top:2px}
+.s1{--sc:#8a1538}.s2{--sc:#b06a00}.s3{--sc:#1b6fa8}.s4{--sc:#1f8a4c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s1{--sc:#f08aa8}:root:not([data-theme="light"]) .s2{--sc:#f2b01e}:root:not([data-theme="light"]) .s3{--sc:#7cc3f0}:root:not([data-theme="light"]) .s4{--sc:#6fd39a}}
+:root[data-theme="dark"] .s1{--sc:#f08aa8}:root[data-theme="dark"] .s2{--sc:#f2b01e}:root[data-theme="dark"] .s3{--sc:#7cc3f0}:root[data-theme="dark"] .s4{--sc:#6fd39a}
+.win{display:none;text-align:center;font:800 1.2rem var(--hd);color:var(--ok);margin-top:20px}
+.rs{margin-top:28px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:12px 16px;min-height:44px;font:inherit;cursor:pointer}
+.note{margin-top:22px;color:var(--mut);font-size:.88rem}
+</style>
+<main>
+ <div class="prog"><div class="pt"><span id="pl"></span><span id="pp"></span></div><div class="bar"><i id="pb"></i></div></div>
+ <div class="key"><b id="kh"></b><span id="kt"></span></div>
+ <div class="wrap" id="list"></div>
+ <div class="wrap"><div class="win" id="win"></div><button class="rs" id="rs" type="button"></button><p class="note" id="nt"></p></div>
+</main>
+
+<script>
+var P=[
+{c:"s1",t:{sw:"Ana kwa ana",en:"Face to face"},k:[
+ {sw:["Gawa kadi 5 kila siku","Kwa akina mama kwenye chekechea, kliniki za watoto, kanisani au msikitini, na sokoni. Omba ruhusa kwanza, kisha sema: nguo nzuri za watoto, bei nafuu."],en:["Hand out 5 cards every day","To mums at nurseries, baby clinics, church or mosque, and markets. Ask permission first, then say: lovely kids' clothes, fair prices."]},
+ {sw:["Beba mfuko wa maonyesho","Nguo 10 bora, kila moja na lebo ya namba na bei. Mteja anaona, anagusa na anaamua papo hapo."],en:["Carry a show bag","Your 10 best pieces, each with a number and price tag. The customer sees, touches and decides on the spot."]},
+ {sw:["Washirika: saluni, washonaji, chekechea","Waombe waweke kadi chache kwenye kaunta yao. Kubaliana zawadi ndogo kwa kila mteja wanayekuletea."],en:["Partners: salons, tailors, nurseries","Ask them to keep a few cards at their counter. Agree a small thank-you for each customer they send you."]},
+ {sw:["Soko dogo mara moja kwa mwezi","Meza ndogo sokoni, shuleni au kwenye tukio la kanisa. Weka bango lenye QR ya tovuti."],en:["One small pop-up a month","A small table at a market, school or church event. Put up a sign with the website QR code."]},
+ {sw:["Kila mteja alete mama mmoja","Mteja wa kwanza amlete mama mwingine. Zawadi ndogo kwa wote wawili, wewe unaamua ni ipi."],en:["Every customer brings one more mum","Ask each customer to bring another mum. A small gift for both, you decide what."]}]},
+{c:"s2",t:{sw:"Mitandao ya kijamii",en:"Social media"},k:[
+ {sw:["WhatsApp Status kila siku","Nguo 3 mpya, na bei na saizi. Wanaokufuata wanaona bila wewe kutuma ujumbe mmoja mmoja."],en:["WhatsApp Status every day","3 new pieces, with price and size. People who have your number see them without you messaging each one."]},
+ {sw:["Instagram na Facebook: machapisho 3 kwa wiki","Picha safi za mchana. Weka kiungo cha tovuti kwenye wasifu wako."],en:["Instagram and Facebook: 3 posts a week","Clear daylight photos. Put the website link in your profile."]},
+ {sw:["Jiunge na makundi 2 au 3 ya akina mama wa Dar es Salaam","Omba ruhusa ya msimamizi na fuata sheria za kundi. Weka nguo chache pamoja na kiungo."],en:["Join 2 or 3 Dar es Salaam mums' groups","Ask the admin's permission and follow the group rules. Share a few pieces with the link."]},
+ {sw:["Video fupi ya nguo moja","Onyesha nguo, bei, na useme: tunafikisha Tanzania nzima. Tumia pia video ya jinsi ya kuagiza."],en:["A short video of one piece","Show the piece and the price, and say: we deliver across Tanzania. Also share the how-to-order video."]},
+ {sw:["Picha ya mtoto aliyevaa","Baada ya oda, mwombe mteja picha ya mtoto akiwa amevaa, na ruhusa ya kuiweka. Wateja wapya wanaamini picha za kweli."],en:["A photo of the child wearing it","After an order, ask the customer for a photo of the child wearing it, and permission to post it. New customers trust real photos."]}]},
+{c:"s3",t:{sw:"Wateja wasio na WhatsApp",en:"Customers without WhatsApp"},k:[
+ {sw:["Kadi iwe na namba ya kawaida","Andika: Piga simu, SMS au WhatsApp, pamoja na namba. Si WhatsApp pekee. Kadi pia ziwe na QR ya tovuti na jina lako la Instagram."],en:["Put an ordinary phone number on the card","Write: Call, SMS or WhatsApp, with the number. Not WhatsApp only. The card should also carry the website QR code and your Instagram name."]},
+ {sw:["Chukua oda kwa simu au SMS","Andika jina, simu, anwani na namba za nguo (mfano #114). Kisha ziweke kwenye programu yako: mteja mpya, na nguo kama 'Reserved'."],en:["Take orders by phone call or SMS","Write down name, phone, address and piece numbers (for example #114). Then enter them in your app: new customer, pieces marked 'Reserved'."]},
+ {sw:["Waulize kama kuna ndugu mwenye WhatsApp","Mara nyingi rafiki au ndugu wa mteja ana WhatsApp na anaweza kutuma oda kwa niaba yake. Facebook Messenger pia inafaa."],en:["Ask if a relative has WhatsApp","Often a friend or relative has WhatsApp and can send the order for them. Facebook Messenger works too."]},
+ {sw:["Wateja wa mikoani: thibitisha usafirishaji kabla ya kulipa","Waulize basi au kituo wanachotumia, kisha uwaambie gharama kamili kabla hawajalipa."],en:["Customers outside Dar: confirm shipping before payment","Ask which bus or stage they use, then tell them the full cost before they pay."]}]},
+{c:"s4",t:{sw:"Kila wiki",en:"Every week"},k:[
+ {sw:["Waulize kila mteja mpya: umetujuaje?","Andika jibu kwenye kumbukumbu ya mteja kwenye programu yako: kadi, shule, Instagram, rafiki."],en:["Ask every new customer: how did you find us?","Write the answer in the customer's notes in your app: card, school, Instagram, friend."]},
+ {sw:["Jumapili: hesabu na usasishe","Hesabu wateja wapya, oda, na walikotoka. Weka 'Sold' kwa nguo zilizouzwa."],en:["Sunday: count and update","Count new customers, orders and where they came from. Mark sold pieces 'Sold'."]},
+ {sw:["Endelea na njia 2 zinazofanya kazi","Baada ya wiki 3, acha njia isiyoleta mteja hata mmoja. Tumia muda huo kwenye njia bora."],en:["Keep the 2 channels that work","After 3 weeks, drop a channel that brought no customer. Spend that time on the best ones."]}]}
+];
+var T={sw:{h:"Mkakati wa kupata wateja",s:"Njia za kukutana na wateja kwa ana kwa ana na mtandaoni. Kila hatua ni ndogo, fanya moja moja.",pl:"Maendeleo",kh:"Wateja wengi hawana WhatsApp",kt:"Kwa hiyo kila njia ya kuagiza iwe wazi: piga simu, SMS, WhatsApp, au njoo ukutane nami. Mteja asipate sababu ya kuacha.",rs:"Anza upya",rs2:"Ndiyo, futa alama zote",win:"Hongera Angel! Umemaliza yote 🎉",nt:"Alama zako zinabaki kwenye simu yako tu."},
+ en:{h:"Strategy to find customers",s:"Ways to meet customers face to face and online. Every step is small, do one at a time.",pl:"Progress",kh:"Many customers do not have WhatsApp",kt:"So every way to order must stay open: call, SMS, WhatsApp, or meet me in person. Never give a customer a reason to walk away.",rs:"Start over",rs2:"Yes, clear all ticks",win:"Well done Angel! Everything is done 🎉",nt:"Your ticks are saved on this phone only."}};
+var L="sw",S={},ask=false,tm=0;
+try{L=localStorage.getItem("pa2_l")||"sw";S=JSON.parse(localStorage.getItem("pa2_s")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("pa2_s",JSON.stringify(S));localStorage.setItem("pa2_l",L)}catch(e){}}
+function $(i){return document.getElementById(i)}
+function render(){
+ var tt=T[L],n=0,d=0,h="";
+ $("h1").textContent=tt.h;$("sub").textContent=tt.s;$("pl").textContent=tt.pl;$("kh").textContent=tt.kh;$("kt").textContent=tt.kt;$("nt").textContent=tt.nt;
+ $("bsw").className=L=="sw"?"on":"";$("ben").className=L=="en"?"on":"";
+ $("bsw").setAttribute("aria-pressed",L=="sw");$("ben").setAttribute("aria-pressed",L=="en");
+ document.documentElement.lang=L;
+ P.forEach(function(p,i){var pd=0;
+  var items=p.k.map(function(k,j){var id=i+"_"+j,c=!!S[id];n++;if(c){d++;pd++}
+   return '<label class="t'+(c?' done':'')+'"><input type="checkbox" data-id="'+id+'"'+(c?' checked':'')+'><span class="box" aria-hidden="true">'+(c?'✓':'')+'</span><span class="tx"><b>'+k[L][0]+'</b><small>'+k[L][1]+'</small></span></label>'}).join("");
+  h+='<section class="sec '+p.c+'"><div class="sh"><h2>'+p.t[L]+'</h2><span>'+pd+'/'+p.k.length+'</span></div>'+items+'</section>'});
+ $("list").innerHTML=h;
+ var pc=Math.round(d/n*100);$("pp").textContent=d+"/"+n+" · "+pc+"%";$("pb").style.width=pc+"%";
+ $("win").style.display=d==n?"block":"none";$("win").textContent=tt.win;
+ $("rs").textContent=ask?tt.rs2:tt.rs;
+}
+$("list").addEventListener("change",function(e){var id=e.target.getAttribute("data-id");if(id){S[id]=e.target.checked;save();render()}});
+$("bsw").onclick=function(){L="sw";save();render()};
+$("ben").onclick=function(){L="en";save();render()};
+$("rs").onclick=function(){if(!ask){ask=true;render();clearTimeout(tm);tm=setTimeout(function(){ask=false;render()},4000)}else{S={};ask=false;save();render()}};
+render();
+</script>
+</body>
+</html>
